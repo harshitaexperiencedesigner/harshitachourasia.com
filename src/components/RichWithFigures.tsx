@@ -16,6 +16,16 @@ export default function RichWithFigures({ html, figures = {} }: { html: string; 
                                 <img src={f.src} alt={f.alt} loading="lazy" />
                             </a>
                             <span className="caption body-2">{f.alt}</span>
+                            {f.links && (
+                                <span className="proto-links">
+                                    {f.links.map((l) => (
+                                        <a key={l.href} className="proto-link body-2" href={l.href} target="_blank" rel="noopener noreferrer">
+                                            {l.label}
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    ))}
+                                </span>
+                            )}
                         </Reveal>
                     ))}
                 </div>

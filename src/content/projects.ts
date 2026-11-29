@@ -3,7 +3,7 @@
 
 const fr = (file: string) => `https://framerusercontent.com/images/${file}`
 
-export type Img = { src: string; alt: string }
+export type Img = { src: string; alt: string; links?: { href: string; label: string }[] }
 
 export type Project = {
   slug: string
@@ -29,7 +29,15 @@ export type Project = {
   figures2?: Record<number, Img[]>
 }
 
-const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
+const c = (file: string, alt: string, links?: Img["links"]): Img => ({ src: `/images/cases/${file}.jpg`, alt, links })
+
+const PROTO = {
+    msil: "https://www.figma.com/proto/iiEpP10ffiSLUxU7umoMfm/MSIL-Ambient-Lighting-UI?node-id=657-65764&p=f&t=YUvfl0LLYgReRXIB-1&scaling=scale-down&content-scaling=fixed&page-id=365%3A17668&starting-point-node-id=637%3A58747",
+    vida: "https://www.figma.com/proto/Knuy8HLT5kfggA4NopifoY/VIDA-HMCL-Ideation?node-id=287-3131&p=f&t=EbRw4ZTT9jUqAy1y-1&scaling=scale-down-width&content-scaling=fixed&page-id=5%3A62&starting-point-node-id=292%3A3547&show-proto-sidebar=1",
+    visionaari: "https://www.figma.com/proto/ComY9ytn0rHNYDd721D0Hd/Finance-Edtech?page-id=0%3A1&node-id=43-6302&p=f&viewport=-1112%2C-1297%2C0.24&t=XdxJL72Njqd7t937-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=43%3A6302",
+    safegatherDashboard: "https://tanupriya07.github.io/Safe_Gather/",
+    safegatherSos: "https://www.figma.com/proto/CzbaHrhKzd5UodCEsGIDLo/SafeGather?page-id=0%3A1&node-id=1103-2032&p=f&viewport=1499%2C596%2C0.14&t=VXh3ycAucDDZ3A7v-1&scaling=contain&content-scaling=fixed&starting-point-node-id=1103%3A2032",
+}
 
 export const projects: Project[] = [
   {
@@ -60,7 +68,7 @@ export const projects: Project[] = [
       0: [c("msil-7", "Information flow: Presets, Custom Wheel and Themes"), c("msil-8", "User flow from opening the app to saving a lighting setup")],
       1: [c("msil-9", "Early UX exploration, Layout 1: everything on one screen"), c("msil-13", "Layout 4: progressive disclosure that users explored on their own")],
       2: [c("msil-15", "Two UX directions compared on core tasks; Version 02 won")],
-      3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states")],
+      3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states", [{ href: PROTO.msil, label: "View the Figma prototype" }])],
       4: [c("msil-23", "Components, states and screen behaviour defined for development")],
     },
   },
@@ -92,7 +100,7 @@ export const projects: Project[] = [
       0: [c("vida-11", "The information the kiosk should communicate")],
       1: [c("vida-12", "The real charging journey, from arrive to complete"), c("vida-13", "Low fidelity states: inactive, alignment, ready, charging, paused, complete")],
       2: [c("vida-14", "Starting from VIDA’s design language"), c("vida-15", "Bento layouts with Z pattern reading and interaction zones"), c("vida-16", "Layouts inspired by VIDA’s iconic headlight"), c("vida-17", "Funky versus minimal direction; minimal chosen")],
-      3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete"), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
+      3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete", [{ href: PROTO.vida, label: "View the Figma prototype" }]), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
     },
   },
   {
@@ -124,7 +132,7 @@ export const projects: Project[] = [
       0: [c("viso-9", "The solution: a story driven learning journey")],
       1: [c("viso-10", "Information architecture"), c("viso-11", "Gaming mechanics: story quests, levels and rewards")],
       2: [c("viso-12", "Daily challenges, progressive learning and risk and loss simulation")],
-      4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype"), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
+      4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype", [{ href: PROTO.visionaari, label: "Play the Figma prototype" }]), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
     },
   },
   {
@@ -183,7 +191,7 @@ export const projects: Project[] = [
     },
     figures2: {
       0: [c("safegather-3", "The SafeGather AI ecosystem: drones, CCTV, IoT and the SOS app feeding Azure")],
-      2: [c("safegather-4", "Dashboard prototype, SOS app prototype and both user flows")],
+      2: [c("safegather-4", "Dashboard prototype, SOS app prototype and both user flows", [{ href: PROTO.safegatherDashboard, label: "Run the dashboard prototype" }, { href: PROTO.safegatherSos, label: "Open the SOS app prototype" }])],
       3: [c("safegather-5", "System architecture on Azure")],
     },
   },
