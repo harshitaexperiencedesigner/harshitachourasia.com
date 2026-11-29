@@ -1872,3 +1872,89 @@ textarea {
     display: none;
   }
 }
+
+/* case studies with images placed under each paragraph */
+.cs-content .bottom.inline .text-col {
+  position: relative;
+  max-width: none;
+  width: 100%;
+  gap: 110px;
+}
+.cs-content .bottom.inline .cs-block {
+  gap: 60px;
+}
+.cs-content .bottom.inline .cs-block .label {
+  width: 160px;
+  position: sticky;
+  top: 40px;
+}
+.cs-flow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.cs-step {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.cs-step .rich {
+  max-width: 620px;
+}
+.cs-step .rich p,
+.cs-step .rich ul {
+  margin-bottom: 0;
+}
+.cs-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+.cs-figure a {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--space-blue-light);
+  cursor: zoom-in;
+}
+.cs-figure img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.9s var(--ease);
+}
+.cs-figure a:hover img {
+  transform: scale(1.015);
+}
+.cs-figure .caption {
+  color: var(--ice-55);
+}
+.cs-content .bottom.inline .cs-notes {
+  max-width: 620px;
+}
+@media (max-width: 1199px) {
+  .cs-content .bottom.inline .cs-block .label {
+    width: 120px;
+  }
+}
+@media (max-width: 809px) {
+  .cs-content .bottom.inline .text-col {
+    gap: 70px;
+  }
+  .cs-content .bottom.inline .cs-block {
+    gap: 20px;
+  }
+  .cs-content .bottom.inline .cs-block .label {
+    position: relative;
+    top: auto;
+    width: auto;
+  }
+  .cs-flow {
+    gap: 28px;
+  }
+  .cs-figure {
+    margin: 4px 0 8px;
+  }
+}

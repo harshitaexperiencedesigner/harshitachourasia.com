@@ -7,6 +7,7 @@ import Nav from "@/components/Nav"
 import Parallax from "@/components/Parallax"
 import { PlusColumn } from "@/components/Plus"
 import Reveal from "@/components/Reveal"
+import RichWithFigures from "@/components/RichWithFigures"
 import WorkCard from "@/components/WorkCard"
 import { getProject, projects } from "@/content/projects"
 
@@ -31,9 +32,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     if (!p) notFound()
     const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2)
     const blocks = [
-        { label: p.heading1, html: p.body1 },
-        { label: p.heading2, html: p.body2 },
+        { label: p.heading1, html: p.body1, figures: p.figures1 },
+        { label: p.heading2, html: p.body2, figures: p.figures2 },
     ]
+    const inline = !!p.figures1
     return (
         <>
             <section className="hero-sticky page-hero cs-hero">
@@ -66,12 +68,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                         {p.largeTitle}
                     </Reveal>
                 </div>
-                <div className="inner bottom">
-                    <Reveal className="text-col">
+                <div className={"inner bottom" + (inline ? " inline" : "")}>
+                    <div className="text-col">
                         {blocks.map((b) => (
                             <div className="cs-block" key={b.label}>
                                 <div className="label body-1">{b.label}</div>
-                                <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b.html }} />
+                                {inline ? (
+                                    <RichWithFigures html={b.html} figures={b.figures} />
+                                ) : (
+                                    <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b.html }} />
+                                )}
                             </div>
                         ))}
                         <div className="cs-block">
@@ -94,14 +100,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                 <ArrowLink href="/projects" label="Back to portfolio" dark />
                             </div>
                         </div>
-                    </Reveal>
-                    <Reveal className="cs-images">
+                    </div>
+                    {!inline && <Reveal className="cs-images">
                         {p.gallery.map((g) => (
                             <div className="frame" key={g.src}>
                                 <Parallax src={g.src} alt={g.alt} distance={12} />
                             </div>
                         ))}
-                    </Reveal>
+                    </Reveal>}
                 </div>
             </section>
 

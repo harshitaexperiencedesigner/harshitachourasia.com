@@ -24,7 +24,12 @@ export type Project = {
   title2: string
   text2: string
   gallery: Img[]
+  // Images placed directly under a paragraph: key = paragraph/list index inside body1 or body2
+  figures1?: Record<number, Img[]>
+  figures2?: Record<number, Img[]>
 }
+
+const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
 
 export const projects: Project[] = [
   {
@@ -45,12 +50,19 @@ export const projects: Project[] = [
     text1: "Give users control without making them understand the technology behind it. Designing for everyday users changed how I approach complexity.",
     title2: "Design lesson",
     text2: "Test the structure before investing in visual design, and design the system and its interactive states together, not screen by screen.",
-    gallery: [
-      { src: fr("tSy7RtO4a0sTWIsoKzfB0Bna7E.gif"), alt: "MSIL Footlight App case study visual 1" },
-      { src: fr("a39Bvz5BSGck7nR1Tzz318HlkE.gif"), alt: "MSIL Footlight App case study visual 2" },
-      { src: fr("aMfsDn5hBRiuw5VkVsN6J3yxtU8.gif"), alt: "MSIL Footlight App case study visual 3" },
-      { src: fr("wjg0CRSrJaCSmg1n5xIdG9JKo.gif"), alt: "MSIL Footlight App case study visual 4" },
-    ],
+    gallery: [],
+    figures1: {
+      0: [c("msil-3", "Who the app is for: everyday drivers, families, cab owners and other car users")],
+      3: [c("msil-5", "The fixed system capabilities: 64 presets, 5 brightness levels, pulse effect, 5 speed levels, custom colour wheel and 6 themes")],
+      5: [c("msil-6", "Benchmarking Suzuki Connect and Philips Hue, and the design decision taken from each finding")],
+    },
+    figures2: {
+      0: [c("msil-7", "Information flow: Presets, Custom Wheel and Themes"), c("msil-8", "User flow from opening the app to saving a lighting setup")],
+      1: [c("msil-9", "Early UX exploration, Layout 1: everything on one screen"), c("msil-13", "Layout 4: progressive disclosure that users explored on their own")],
+      2: [c("msil-15", "Two UX directions compared on core tasks; Version 02 won")],
+      3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states")],
+      4: [c("msil-23", "Components, states and screen behaviour defined for development")],
+    },
   },
   {
     slug: "vida-wireless-charging-kiosk",
@@ -70,12 +82,18 @@ export const projects: Project[] = [
     text1: "Showcased on the global stage at EICMA, Milan, 3 to 8 Nov 2026. Designed as a realistic, implementable scenario and now moving into implementation.",
     title2: "Design lesson",
     text2: "Designing for scale was the guiding principle. New technology does not need a complicated interface. The job of UX is to make technology feel understandable.",
-    gallery: [
-      { src: fr("L0ptsVqxgPkN7R98qz320JzgLg.gif"), alt: "VIDA Wireless Charging case study visual 1" },
-      { src: fr("OCDv7uhJdgsTcnLueZ5eGGkAuNc.gif"), alt: "VIDA Wireless Charging case study visual 2" },
-      { src: fr("stYrBhXPJHC32ujqTY06njq3eS0.gif"), alt: "VIDA Wireless Charging case study visual 3" },
-      { src: fr("RMYQPrYd7YSE5glMMiVACZRXM.gif"), alt: "VIDA Wireless Charging case study visual 4" },
-    ],
+    gallery: [],
+    figures1: {
+      0: [c("vida-4", "From the hardware team’s scooter to UX decisions and the final kiosk output")],
+      1: [c("vida-5", "The questions riders ask while charging")],
+      4: [c("vida-7", "Benchmarking IONITY and Electrify America"), c("vida-8", "Benchmarking WiTricity, WiPowerOne and Porsche"), c("vida-10", "Four patterns that stood out from the benchmark")],
+    },
+    figures2: {
+      0: [c("vida-11", "The information the kiosk should communicate")],
+      1: [c("vida-12", "The real charging journey, from arrive to complete"), c("vida-13", "Low fidelity states: inactive, alignment, ready, charging, paused, complete")],
+      2: [c("vida-14", "Starting from VIDA’s design language"), c("vida-15", "Bento layouts with Z pattern reading and interaction zones"), c("vida-16", "Layouts inspired by VIDA’s iconic headlight"), c("vida-17", "Funky versus minimal direction; minimal chosen")],
+      3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete"), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
+    },
   },
   {
     slug: "visionaari",
@@ -95,12 +113,19 @@ export const projects: Project[] = [
     text1: "2nd place at APPNOVA, the designathon at Cognizance IIT Roorkee 2026, one of Asia’s largest technical festivals.",
     title2: "Future scope",
     text2: "Investment races with friends, an AI financial buddy that explains market news simply, regional UI skins and 30 second panic challenges based on real market events.",
-    gallery: [
-      { src: fr("lRfAb6EuHY39oFnTbG0JzxrixQ.gif"), alt: "VisioNaari case study visual 1" },
-      { src: fr("N7BvkkG8VMuri9u8b3etKrxOWM.gif"), alt: "VisioNaari case study visual 2" },
-      { src: fr("GggXJEjSaU8iiHn1Ia7vcgtFFXQ.gif"), alt: "VisioNaari case study visual 3" },
-      { src: fr("fz6T2GZrIA3n5bpH18QVsdrSBQ.gif"), alt: "VisioNaari case study visual 4" },
-    ],
+    gallery: [],
+    figures1: {
+      0: [c("viso-3", "Persona 1: Pinky Kaur, homemaker")],
+      1: [c("viso-4", "Persona 2: Seema Sharma, working woman")],
+      2: [c("viso-6", "Gaming trends: Candy Crush and Ludo King audiences in India")],
+      4: [c("viso-5", "Market analysis of existing finance learning apps"), c("viso-7", "Gaps found in how women learn about money")],
+    },
+    figures2: {
+      0: [c("viso-9", "The solution: a story driven learning journey")],
+      1: [c("viso-10", "Information architecture"), c("viso-11", "Gaming mechanics: story quests, levels and rewards")],
+      2: [c("viso-12", "Daily challenges, progressive learning and risk and loss simulation")],
+      4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype"), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
+    },
   },
   {
     slug: "ocean-flip-flap-book",
@@ -120,12 +145,19 @@ export const projects: Project[] = [
     text1: "Strong interest and purchase requests from international, especially Italian, publishers. It led to Wild, Farm and Bird editions and new Color Magic books.",
     title2: "Reflection",
     text2: "Designing joy for tiny hands and curious minds: thoughtful play can travel and connect across borders.",
-    gallery: [
-      { src: fr("OMaJ5Pnk23em234VsVKcjOylxmQ.gif"), alt: "Ocean Flip Flap Book case study visual 1" },
-      { src: fr("CkAaSOUCyHykUJR6v7tlmRQWE.gif"), alt: "Ocean Flip Flap Book case study visual 2" },
-      { src: fr("6qbBBAzlp1ehcbHljENxyHcmQ.gif"), alt: "Ocean Flip Flap Book case study visual 3" },
-      { src: fr("4NG1HioqSDWeOU8SLDmtUmv9DC4.gif"), alt: "Ocean Flip Flap Book case study visual 4" },
-    ],
+    gallery: [],
+    figures1: {
+      0: [c("ocean-challenge", "Reference: European flip books with subtle, low contrast visuals")],
+      1: [c("ocean-audience", "Designing for little minds with curious eyes")],
+      2: [c("ocean-concept", "Mix and match: front and back halves combine into new animals")],
+    },
+    figures2: {
+      0: [c("ocean-phase1", "Wireframe grid with fixed intersection points for the neck and belly")],
+      1: [c("ocean-phase2", "Illustrating the ocean series in Adobe Illustrator")],
+      2: [c("ocean-phase3", "Client feedback rounds on each character")],
+      3: [c("ocean-phase4", "Cover design: Flip the Flap, Sea Animals")],
+      4: [c("ocean-outcome", "The finished flip flap books"), c("ocean-impact", "A mix and match spread"), c("ocean-books", "Follow-up Color Magic books: Wild Animals, Monsters and Farm Animals")],
+    },
   },
   {
     slug: "safegather-ai",
@@ -145,12 +177,15 @@ export const projects: Project[] = [
     text1: "Crowd-level density instead of facial recognition, zone-level SOS tracking to prevent surveillance misuse, voice SOS for panicked users who cannot type, and a minimal dashboard for decisions under pressure.",
     title2: "What comes next",
     text2: "Live analysis was scoped to recorded footage and edge hardware is simulated. Next comes IoT support for low-connectivity sites, Hindi voice SOS testing and field pilots at 2 to 3 festivals.",
-    gallery: [
-      { src: fr("Wf164iau6yem1HB35DBfUUn3yw.gif"), alt: "SafeGather AI crowd-flow context" },
-      { src: fr("72TzU1378Z9QCTMuqmDC8bbMA.gif"), alt: "SafeGather AI density and signal-layer mapping" },
-      { src: fr("1fltR2Wzi0jNRAFvyTVaMw.gif"), alt: "SafeGather AI SOS handoff to a human operator" },
-      { src: fr("Lll9ErgEsno5NtmGJkUro7BHWR4.gif"), alt: "SafeGather AI case study progression" },
-    ],
+    gallery: [],
+    figures1: {
+      1: [c("safegather-2", "Challenge, gap, users and opportunity")],
+    },
+    figures2: {
+      0: [c("safegather-3", "The SafeGather AI ecosystem: drones, CCTV, IoT and the SOS app feeding Azure")],
+      2: [c("safegather-4", "Dashboard prototype, SOS app prototype and both user flows")],
+      3: [c("safegather-5", "System architecture on Azure")],
+    },
   },
   {
     slug: "a-nova",
