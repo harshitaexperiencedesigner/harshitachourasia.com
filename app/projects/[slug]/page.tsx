@@ -10,6 +10,7 @@ import Reveal from "@/components/Reveal"
 import RichWithFigures from "@/components/RichWithFigures"
 import ExternalArrowLink from "@/components/ExternalArrowLink"
 import ReadingProgress from "@/components/ReadingProgress"
+import SectionLabel from "@/components/SectionLabel"
 import WorkCard from "@/components/WorkCard"
 import { getProject, projects } from "@/content/projects"
 
@@ -73,10 +74,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </div>
                 <div className={"inner bottom" + (inline ? " inline" : "")}>
                     <div className="text-col">
-                        {blocks.map((b) => (
+                        {blocks.map((b, bi) => (
                             <div className="cs-block" key={b.label}>
                                 <div className="label">
-                                    <span className="body-1">{b.label}</span>
+                                    <SectionLabel index={bi + 1} text={b.label} />
                                     {b.links && b.links.length > 0 && (
                                         <span className="proto-links">
                                             {b.links.map((l) => (
@@ -93,7 +94,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             </div>
                         ))}
                         <div className="cs-block">
-                            <div className="label body-1">{p.heading3}</div>
+                            <div className="label">
+                                <SectionLabel index={3} text={p.heading3} />
+                            </div>
                             <div className="cs-notes">
                                 <div className="list">
                                     {[

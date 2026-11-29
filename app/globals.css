@@ -2025,3 +2025,32 @@ textarea {
       linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 0.2) 65%, rgba(0, 0, 0, 0) 80%);
   }
 }
+
+/* stylised case-study section headings */
+.section-label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--white-16);
+}
+.section-label .sl-index {
+  color: var(--ice-55);
+  letter-spacing: 0.12em;
+}
+.section-label .sl-title {
+  font-size: 28px;
+  line-height: 1.12;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ice);
+}
+.section-label .sl-title .accent {
+  font-size: 1.08em;
+  line-height: 1;
+}
+@media (max-width: 809px) {
+  .section-label .sl-title {
+    font-size: 26px;
+  }
+}
