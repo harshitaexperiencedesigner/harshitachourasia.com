@@ -2054,3 +2054,27 @@ textarea {
     font-size: 26px;
   }
 }
+
+/* stronger readability over busy covers */
+.cs-hero::after {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 14%, rgba(0, 0, 0, 0) 30%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.88) 26%, rgba(0, 0, 0, 0.5) 44%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(ellipse 50% 22% at 50% 44%, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 100%);
+}
+.cs-hero .info {
+  color: rgba(255, 255, 255, 0.78);
+}
+.cs-hero .info,
+.cs-hero .cat,
+.cs-hero .h2,
+.cs-hero .bottom-row > span {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 809px) {
+  .cs-hero::after {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 22%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.3) 68%, rgba(0, 0, 0, 0) 82%);
+  }
+}
