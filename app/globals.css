@@ -2006,3 +2006,22 @@ textarea {
     width: auto;
   }
 }
+
+/* case study heroes: dark vignette at top and bottom so the nav and text read clearly over the cover */
+.cs-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0) 28%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 22%, rgba(0, 0, 0, 0.25) 42%, rgba(0, 0, 0, 0) 58%);
+}
+@media (max-width: 809px) {
+  .cs-hero::after {
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 22%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.75) 40%, rgba(0, 0, 0, 0.2) 65%, rgba(0, 0, 0, 0) 80%);
+  }
+}
