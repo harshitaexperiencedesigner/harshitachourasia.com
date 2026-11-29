@@ -3,7 +3,9 @@
 
 const fr = (file: string) => `https://framerusercontent.com/images/${file}`
 
-export type Img = { src: string; alt: string; links?: { href: string; label: string }[] }
+export type Img = { src: string; alt: string }
+
+export type ProtoLink = { href: string; label: string; kind: "figma" | "web" }
 
 export type Project = {
   slug: string
@@ -27,9 +29,11 @@ export type Project = {
   // Images placed directly under a paragraph: key = paragraph/list index inside body1 or body2
   figures1?: Record<number, Img[]>
   figures2?: Record<number, Img[]>
+  // Prototype buttons shown under the "Design response" heading
+  prototypes?: ProtoLink[]
 }
 
-const c = (file: string, alt: string, links?: Img["links"]): Img => ({ src: `/images/cases/${file}.jpg`, alt, links })
+const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
 
 const PROTO = {
     msil: "https://www.figma.com/proto/iiEpP10ffiSLUxU7umoMfm/MSIL-Ambient-Lighting-UI?node-id=657-65764&p=f&t=YUvfl0LLYgReRXIB-1&scaling=scale-down&content-scaling=fixed&page-id=365%3A17668&starting-point-node-id=637%3A58747",
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     title2: "Design lesson",
     text2: "Test the structure before investing in visual design, and design the system and its interactive states together, not screen by screen.",
     gallery: [],
+    prototypes: [{ href: PROTO.msil, label: "Figma prototype", kind: "figma" }],
     figures1: {
       0: [c("msil-3", "Who the app is for: everyday drivers, families, cab owners and other car users")],
       3: [c("msil-5", "The fixed system capabilities: 64 presets, 5 brightness levels, pulse effect, 5 speed levels, custom colour wheel and 6 themes")],
@@ -68,7 +73,7 @@ export const projects: Project[] = [
       0: [c("msil-7", "Information flow: Presets, Custom Wheel and Themes"), c("msil-8", "User flow from opening the app to saving a lighting setup")],
       1: [c("msil-9", "Early UX exploration, Layout 1: everything on one screen"), c("msil-13", "Layout 4: progressive disclosure that users explored on their own")],
       2: [c("msil-15", "Two UX directions compared on core tasks; Version 02 won")],
-      3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states", [{ href: PROTO.msil, label: "View the Figma prototype" }])],
+      3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states")],
       4: [c("msil-23", "Components, states and screen behaviour defined for development")],
     },
   },
@@ -91,6 +96,7 @@ export const projects: Project[] = [
     title2: "Design lesson",
     text2: "Designing for scale was the guiding principle. New technology does not need a complicated interface. The job of UX is to make technology feel understandable.",
     gallery: [],
+    prototypes: [{ href: PROTO.vida, label: "Figma prototype", kind: "figma" }],
     figures1: {
       0: [c("vida-4", "From the hardware team’s scooter to UX decisions and the final kiosk output")],
       1: [c("vida-5", "The questions riders ask while charging")],
@@ -100,7 +106,7 @@ export const projects: Project[] = [
       0: [c("vida-11", "The information the kiosk should communicate")],
       1: [c("vida-12", "The real charging journey, from arrive to complete"), c("vida-13", "Low fidelity states: inactive, alignment, ready, charging, paused, complete")],
       2: [c("vida-14", "Starting from VIDA’s design language"), c("vida-15", "Bento layouts with Z pattern reading and interaction zones"), c("vida-16", "Layouts inspired by VIDA’s iconic headlight"), c("vida-17", "Funky versus minimal direction; minimal chosen")],
-      3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete", [{ href: PROTO.vida, label: "View the Figma prototype" }]), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
+      3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete"), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
     },
   },
   {
@@ -122,6 +128,7 @@ export const projects: Project[] = [
     title2: "Future scope",
     text2: "Investment races with friends, an AI financial buddy that explains market news simply, regional UI skins and 30 second panic challenges based on real market events.",
     gallery: [],
+    prototypes: [{ href: PROTO.visionaari, label: "Figma prototype", kind: "figma" }],
     figures1: {
       0: [c("viso-3", "Persona 1: Pinky Kaur, homemaker")],
       1: [c("viso-4", "Persona 2: Seema Sharma, working woman")],
@@ -132,7 +139,7 @@ export const projects: Project[] = [
       0: [c("viso-9", "The solution: a story driven learning journey")],
       1: [c("viso-10", "Information architecture"), c("viso-11", "Gaming mechanics: story quests, levels and rewards")],
       2: [c("viso-12", "Daily challenges, progressive learning and risk and loss simulation")],
-      4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype", [{ href: PROTO.visionaari, label: "Play the Figma prototype" }]), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
+      4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype"), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
     },
   },
   {
@@ -186,12 +193,13 @@ export const projects: Project[] = [
     title2: "What comes next",
     text2: "Live analysis was scoped to recorded footage and edge hardware is simulated. Next comes IoT support for low-connectivity sites, Hindi voice SOS testing and field pilots at 2 to 3 festivals.",
     gallery: [],
+    prototypes: [{ href: PROTO.safegatherDashboard, label: "Live dashboard", kind: "web" }, { href: PROTO.safegatherSos, label: "SOS app prototype", kind: "figma" }],
     figures1: {
       1: [c("safegather-2", "Challenge, gap, users and opportunity")],
     },
     figures2: {
       0: [c("safegather-3", "The SafeGather AI ecosystem: drones, CCTV, IoT and the SOS app feeding Azure")],
-      2: [c("safegather-4", "Dashboard prototype, SOS app prototype and both user flows", [{ href: PROTO.safegatherDashboard, label: "Run the dashboard prototype" }, { href: PROTO.safegatherSos, label: "Open the SOS app prototype" }])],
+      2: [c("safegather-4", "Dashboard prototype, SOS app prototype and both user flows")],
       3: [c("safegather-5", "System architecture on Azure")],
     },
   },

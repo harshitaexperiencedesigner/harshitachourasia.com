@@ -8,6 +8,8 @@ import Parallax from "@/components/Parallax"
 import { PlusColumn } from "@/components/Plus"
 import Reveal from "@/components/Reveal"
 import RichWithFigures from "@/components/RichWithFigures"
+import ExternalArrowLink from "@/components/ExternalArrowLink"
+import ReadingProgress from "@/components/ReadingProgress"
 import WorkCard from "@/components/WorkCard"
 import { getProject, projects } from "@/content/projects"
 
@@ -32,12 +34,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     if (!p) notFound()
     const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2)
     const blocks = [
-        { label: p.heading1, html: p.body1, figures: p.figures1 },
-        { label: p.heading2, html: p.body2, figures: p.figures2 },
+        { label: p.heading1, html: p.body1, figures: p.figures1, links: undefined },
+        { label: p.heading2, html: p.body2, figures: p.figures2, links: p.prototypes },
     ]
     const inline = !!p.figures1
     return (
         <>
+            <ReadingProgress />
             <section className="hero-sticky page-hero cs-hero">
                 <HeroImage src={p.cover.src} alt={p.cover.alt} opacity={0.7} />
                 <Nav />
@@ -72,7 +75,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     <div className="text-col">
                         {blocks.map((b) => (
                             <div className="cs-block" key={b.label}>
-                                <div className="label body-1">{b.label}</div>
+                                <div className="label">
+                                    <span className="body-1">{b.label}</span>
+                                    {b.links && b.links.length > 0 && (
+                                        <span className="proto-links">
+                                            {b.links.map((l) => (
+                                                <ExternalArrowLink key={l.href} href={l.href} label={l.label} kind={l.kind} />
+                                            ))}
+                                        </span>
+                                    )}
+                                </div>
                                 {inline ? (
                                     <RichWithFigures html={b.html} figures={b.figures} />
                                 ) : (
