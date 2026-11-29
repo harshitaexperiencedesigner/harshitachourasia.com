@@ -2090,11 +2090,11 @@ textarea {
 }
 /* side by side: paragraph left, its images right (used for the children's book project) */
 .cs-flow.side {
-  gap: 64px;
+  gap: 40px;
 }
 .cs-flow.side .cs-step {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
   gap: 48px;
   align-items: start;
 }
@@ -2106,7 +2106,7 @@ textarea {
 }
 @media (max-width: 1199px) {
   .cs-flow.side .cs-step {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
     gap: 32px;
   }
 }
@@ -2119,6 +2119,6 @@ textarea {
     gap: 18px;
   }
   .cs-flow.side .cs-figs {
-    max-width: 320px;
+    max-width: 280px;
   }
 }
