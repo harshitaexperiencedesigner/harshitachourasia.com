@@ -8,7 +8,7 @@ export default function SmoothScroll() {
     const path = usePathname()
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 })
+        const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true })
         let raf = 0
         const loop = (t: number) => {
             lenis.raf(t)

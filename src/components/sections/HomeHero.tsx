@@ -31,7 +31,7 @@ export default function HomeHero() {
                 </p>
                 <div className="actions">
                     <ArrowLink href="/projects" label="UX Case Studies" />
-                    <ArrowLink href="/experience" label="Achievements" />
+                    <ArrowLink href="#experience" label="Experience" />
                 </div>
             </motion.div>
             <motion.div

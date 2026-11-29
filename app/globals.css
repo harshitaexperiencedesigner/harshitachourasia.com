@@ -2078,3 +2078,7 @@ textarea {
       linear-gradient(0deg, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.3) 68%, rgba(0, 0, 0, 0) 82%);
   }
 }
+
+#experience {
+  scroll-margin-top: 0;
+}
