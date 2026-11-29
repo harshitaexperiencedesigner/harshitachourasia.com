@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "https://experienced-report-765668.framer.app/" },
+    { "source": "/:path*", "destination": "https://experienced-report-765668.framer.app/:path*" }
+  ]
+}
