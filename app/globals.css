@@ -2082,3 +2082,43 @@ textarea {
 #experience {
   scroll-margin-top: 0;
 }
+
+.cs-figs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* side by side: paragraph left, its images right (used for the children's book project) */
+.cs-flow.side {
+  gap: 64px;
+}
+.cs-flow.side .cs-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 48px;
+  align-items: start;
+}
+.cs-flow.side .cs-step .rich {
+  max-width: none;
+}
+.cs-flow.side .cs-figure {
+  margin: 0;
+}
+@media (max-width: 1199px) {
+  .cs-flow.side .cs-step {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+    gap: 32px;
+  }
+}
+@media (max-width: 809px) {
+  .cs-flow.side {
+    gap: 36px;
+  }
+  .cs-flow.side .cs-step {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cs-flow.side .cs-figs {
+    max-width: 320px;
+  }
+}

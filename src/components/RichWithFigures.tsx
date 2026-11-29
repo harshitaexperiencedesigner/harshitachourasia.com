@@ -4,12 +4,14 @@ import Reveal from "./Reveal"
 const splitBlocks = (html: string) => html.match(/<(p|ul|ol)>[\s\S]*?<\/\1>/g) || [html]
 
 /** Case-study text where each paragraph is followed by its own research, wireframe or prototype images. */
-export default function RichWithFigures({ html, figures = {} }: { html: string; figures?: Record<number, Img[]> }) {
+export default function RichWithFigures({ html, figures = {}, layout = "below" }: { html: string; figures?: Record<number, Img[]>; layout?: "below" | "side" }) {
     return (
-        <div className="cs-flow">
+        <div className={"cs-flow" + (layout === "side" ? " side" : "")}>
             {splitBlocks(html).map((b, i) => (
                 <div key={i} className="cs-step">
                     <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b }} />
+                    {(figures[i] || []).length > 0 && (
+                    <div className="cs-figs">
                     {(figures[i] || []).map((f) => (
                         <Reveal as="span" className="cs-figure" key={f.src}>
                             <a href={f.src} target="_blank" rel="noopener" aria-label={`Open full size: ${f.alt}`}>
@@ -18,6 +20,8 @@ export default function RichWithFigures({ html, figures = {} }: { html: string; 
                             <span className="caption body-2">{f.alt}</span>
                         </Reveal>
                     ))}
+                    </div>
+                    )}
                 </div>
             ))}
         </div>

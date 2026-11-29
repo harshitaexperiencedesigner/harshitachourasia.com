@@ -29,6 +29,8 @@ export type Project = {
   // Images placed directly under a paragraph: key = paragraph/list index inside body1 or body2
   figures1?: Record<number, Img[]>
   figures2?: Record<number, Img[]>
+  // "side" puts each paragraph and its images next to each other on desktop
+  figureLayout?: "below" | "side"
   // Prototype buttons shown under the "Design response" heading
   prototypes?: ProtoLink[]
 }
@@ -161,6 +163,7 @@ export const projects: Project[] = [
     title2: "Reflection",
     text2: "Designing joy for tiny hands and curious minds: thoughtful play can travel and connect across borders.",
     gallery: [],
+    figureLayout: "side",
     figures1: {
       0: [c("ocean-challenge", "Reference: European flip books with subtle, low contrast visuals")],
       1: [c("ocean-audience", "Designing for little minds with curious eyes")],

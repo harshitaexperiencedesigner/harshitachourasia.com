@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                     )}
                                 </div>
                                 {inline ? (
-                                    <RichWithFigures html={b.html} figures={b.figures} />
+                                    <RichWithFigures html={b.html} figures={b.figures} layout={p.figureLayout} />
                                 ) : (
                                     <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b.html }} />
                                 )}
