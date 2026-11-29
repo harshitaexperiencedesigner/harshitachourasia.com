@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </Reveal>
             </section>
 
-            <section className="section bg-space cs-content">
+            <section className="section bg-grey cs-content">
                 <div className="inner top">
                     <HeaderBar num="(01)" title="(Case Study)" />
                     <Reveal as="h2" className="large-title">
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </div>
             </section>
 
-            <section className="section bg-space more-work">
+            <section className="section bg-grey more-work">
                 <div className="inner">
                     <HeaderBar num="(02)" title="(More Work)" />
                 </div>
