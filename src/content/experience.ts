@@ -1,0 +1,61 @@
+export const fullTime = {
+    date: "May 2023 to Apr 2024\n1 year, full time",
+    title: "UX Designer",
+    company: "RedCrest E-commerce  ·  SaaS, Ecommerce",
+    desc: "Designed 130+ screens across dashboards and data visualisation, built responsive web layouts, and mentored interns.",
+}
+
+export const internships = [
+    {
+        date: "May 2026 to Nov 2026",
+        title: "UX Design Intern",
+        company: "Creat Initia Designs, Uno Minda  ·  Automotive",
+        desc: "Low-distraction HMI, infotainment and instrument cluster interfaces, Future Cabin 2030 concepts, and the VIDA wireless EV charging kiosk flows.",
+    },
+    {
+        date: "Jan 2025 to Apr 2025",
+        title: "UI/UX Trainee",
+        company: "Technogiq IT Solutions  ·  SaaS",
+        desc: "Shipped 5+ web and mobile projects. Reusable design systems cut turnaround by 20% and redesigns lifted engagement by 15%.",
+    },
+    {
+        date: "Aug 2024 to Nov 2024",
+        title: "UX & Graphic Design Intern",
+        company: "Rhizomatic Architecture  ·  Visual design, Edtech",
+        desc: "Designed and launched the firm’s website, raising client visibility by 40%, plus 30+ illustrations, logo animations and renders.",
+    },
+    {
+        date: "Jun 2024 to Jul 2024",
+        title: "UX Designer Intern",
+        company: "ADM Education & Welfare Society  ·  Healthtech",
+        desc: "Led a 25-member team on Smart Med, a bilingual healthcare app for 1000+ rural users. Earned the Star Intern Award.",
+    },
+]
+
+// Achievement showreel. Add images to /public/images/achievements and list them here,
+// e.g. { src: "/images/achievements/appnova.jpg", caption: "Appnova 2026, 2nd place" }
+export const achievements: { src: string; caption: string }[] = []
+
+export const process = [
+    {
+        num: "001",
+        title: "Research thinking",
+        desc: "UX research, usability testing, synthesis, and opportunity framing.",
+        heading: "Skills",
+        points: ["User flows", "Wireframing", "Design systems"],
+    },
+    {
+        num: "002",
+        title: "Making & testing",
+        desc: "Interaction design, responsive design, prototyping, and visual storytelling.",
+        heading: "Tools",
+        points: ["Figma", "Adobe Creative Suite", "Prototyping & AI tools"],
+    },
+    {
+        num: "003",
+        title: "Working with care",
+        desc: "Problem solving, collaboration, and research thinking in interdisciplinary practice.",
+        heading: "Approach",
+        points: ["Curiosity", "Clarity", "Craft"],
+    },
+]

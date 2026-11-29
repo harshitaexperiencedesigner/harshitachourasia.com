@@ -1,0 +1,76 @@
+"use client"
+import { useState } from "react"
+import Reveal from "./Reveal"
+import { site } from "@/content/site"
+
+export default function ContactForm() {
+    const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
+
+    async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault()
+        const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>
+        const subject = `Portfolio enquiry${data.category ? `: ${data.category}` : ""} from ${data.firstName} ${data.lastName}`
+        if (!site.contactEmail) {
+            setStatus("error")
+            return
+        }
+        setStatus("sending")
+        try {
+            const res = await fetch(`https://formsubmit.co/ajax/${site.contactEmail}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({ ...data, _subject: subject, _template: "table" }),
+            })
+            if (!res.ok) throw new Error(String(res.status))
+            setStatus("sent")
+            e.currentTarget?.reset()
+        } catch {
+            const body = `${data.message || ""}\n\n${data.firstName} ${data.lastName}\n${data.email || ""}`
+            window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+            setStatus("idle")
+        }
+    }
+
+    return (
+        <form onSubmit={onSubmit}>
+            <div className="pair">
+                <Reveal className="field">
+                    <label className="body-2" htmlFor="firstName">First Name*</label>
+                    <input id="firstName" name="firstName" placeholder="Your first name" required autoComplete="given-name" />
+                </Reveal>
+                <Reveal className="field">
+                    <label className="body-2" htmlFor="lastName">Last Name*</label>
+                    <input id="lastName" name="lastName" placeholder="Your last name" required autoComplete="family-name" />
+                </Reveal>
+            </div>
+            <div className="pair">
+                <Reveal className="field">
+                    <label className="body-2" htmlFor="category">Category</label>
+                    <select id="category" name="category" defaultValue="">
+                        <option value="" disabled>
+                            Select a topic
+                        </option>
+                        <option>Internship</option>
+                        <option>Collaboration</option>
+                        <option>Design opportunity</option>
+                    </select>
+                </Reveal>
+                <Reveal className="field">
+                    <label className="body-2" htmlFor="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Your email" autoComplete="email" />
+                </Reveal>
+            </div>
+            <Reveal className="field">
+                <label className="body-2" htmlFor="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell me about your idea" />
+            </Reveal>
+            <Reveal style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                <button className="send body-2" type="submit" disabled={status === "sending"}>
+                    {status === "sending" ? "Sending…" : status === "sent" ? "Message sent" : "Send message"}
+                </button>
+                {status === "sent" && <p className="status">Thank you. I’ll get back to you soon.</p>}
+                {status === "error" && <p className="status">The form isn’t connected to an inbox yet. Please reach out on LinkedIn for now.</p>}
+            </Reveal>
+        </form>
+    )
+}

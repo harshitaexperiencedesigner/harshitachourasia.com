@@ -1,0 +1,15 @@
+export const site = {
+    name: "Harshita Chourasia",
+    role: "UX Designer",
+    url: "https://harshitachourasia-five.vercel.app",
+    // Where contact-form messages are sent. Leave empty to fall back to opening the visitor's email app.
+    contactEmail: "",
+    heroVideo: "https://framerusercontent.com/assets/9UuE5TP40emMbmpRYKecGZB36yM.mp4",
+}
+
+export const nav = [
+    { label: "Home", href: "/", num: "01" },
+    { label: "Projects", href: "/projects", num: "02" },
+    { label: "Experience", href: "/experience", num: "03" },
+    { label: "Contact", href: "/contact", num: "04" },
+]
