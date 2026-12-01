@@ -35,14 +35,16 @@ export const internships = [
 // Achievement showreel. Add images to /public/images/achievements and list them here,
 // e.g. { src: "/images/achievements/appnova.jpg", caption: "Appnova 2026, 2nd place" }
 export const achievements: { src: string; caption: string }[] = [
-    { src: "/images/achievements/markers-cup.jpg", caption: "Markers Cup Topper" },
-    { src: "/images/achievements/cognizance.jpg", caption: "Cognizance Speaker" },
-    { src: "/images/achievements/painting-winner.jpg", caption: "Painting Contest Winner" },
-    { src: "/images/achievements/women-achiever.jpg", caption: "Women Achiever Award" },
-    { src: "/images/achievements/swimming.jpg", caption: "Swimming Bronze, IITR" },
-    { src: "/images/achievements/ux-workshop.jpg", caption: "Zomato UX Workshop" },
-    { src: "/images/achievements/graduation.jpg", caption: "B.Des Graduate" },
-    { src: "/images/achievements/teaching.jpg", caption: "Teaching Session" },
+    { src: "/images/achievements/markers-cup.jpg", caption: "Won JLU's Markers Cup 2025" },
+    { src: "/images/achievements/graduation.jpg", caption: "Graduated B.Des as Topper" },
+    { src: "/images/achievements/cognizance.jpg", caption: "Appnova Runner-up, Cognizance 2026" },
+    { src: "/images/achievements/microsoft-ai-unlocked.jpg", caption: "Microsoft AI Unlocked 2026, Prototype Round" },
+    { src: "/images/achievements/painting-winner.jpg", caption: "BLF Painting Contest Winner 2025" },
+    { src: "/images/achievements/women-achiever.jpg", caption: "Women Achievers Honour, BLF 2025" },
+    { src: "/images/achievements/teaching.jpg", caption: "Keynote Speaker, The Chanakya Academy" },
+    { src: "/images/achievements/lollypop-workshop.jpg", caption: "Workshop with Lollypop Design" },
+    { src: "/images/achievements/ux-workshop.jpg", caption: "UX Workshop with District by Zomato" },
+    { src: "/images/achievements/swimming.jpg", caption: "Bronze, IITR Inter-Bhawan Swimming" },
 ]
 
 export const process = [
