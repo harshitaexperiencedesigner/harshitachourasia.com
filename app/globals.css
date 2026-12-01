@@ -2664,3 +2664,7 @@ textarea {
   width: 100%;
   max-width: 100%;
 }
+/* unselected dropdown reads like the other placeholders */
+.contact select:has(option[value=""]:checked) {
+  color: var(--ice-55);
+}
