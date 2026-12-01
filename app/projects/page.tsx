@@ -22,7 +22,7 @@ export default function ProjectsPage() {
                     <div className="left-group">
                         <Reveal className="title-block">
                             <div className="selected">
-                                <span className="big">Selected</span>
+                                <h1 className="big">Selected</h1>
                                 <span className="count">({String(projects.length).padStart(2, "0")})</span>
                             </div>
                             <span className="work-word accent">Work</span>

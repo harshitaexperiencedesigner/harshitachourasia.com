@@ -44,7 +44,7 @@ function ScrollCounterInner({ total, linkMatch, fontSize, color, muted, weight, 
         return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf) }
     }, [live, linkMatch, total])
 
-    const base: React.CSSProperties = { fontFamily: "'BDO Grotesk', sans-serif", fontSize, lineHeight: 1, fontWeight: weight, fontVariationSettings: `"wght" ${weight}`, letterSpacing: "-0.02em" }
+    const base: React.CSSProperties = { fontFamily: "'Inter Variable', sans-serif", fontSize, lineHeight: 1, fontWeight: weight, fontVariationSettings: `"wght" ${weight}`, letterSpacing: "-0.02em" }
     return (
         <div ref={ref} style={{ ...style, ...base, display: "flex", alignItems: "baseline", gap: "0.18em", color }}>
             <span style={{ position: "relative", display: "inline-block", overflow: "hidden", height: "1.05em", minWidth: "1.15em" }}>

@@ -26,7 +26,7 @@ function AchievementReelInner(p: Props) {
                     <img src={s} alt={captions[i % Math.max(1, srcs.length)] || "Achievement"} draggable={false} loading="lazy"
                         style={{ height, width: "auto", display: "block", objectFit: "cover", filter: mono ? "grayscale(1) contrast(1.05)" : undefined, transition: "filter .5s ease, transform .6s ease" }} />
                     {captions[i % Math.max(1, srcs.length)] ? (
-                        <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "48px 16px 14px", background: "linear-gradient(to top, rgba(7,14,30,0.85), rgba(7,14,30,0))", font: "500 14px/1.3 'BDO Grotesk', 'Inter Variable', sans-serif", letterSpacing: "0.01em", color: "#e8f0f7" }}>
+                        <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "48px 16px 14px", background: "linear-gradient(to top, rgba(7,14,30,0.85), rgba(7,14,30,0))", font: "500 14px/1.3 'Inter Variable', sans-serif", letterSpacing: "0.01em", color: "#e8f0f7" }}>
                             {captions[i % srcs.length]}
                         </figcaption>
                     ) : null}

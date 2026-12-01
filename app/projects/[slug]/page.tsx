@@ -34,7 +34,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     const { slug } = await params
     const p = getProject(slug)
     if (!p) notFound()
-    const others = projects.filter((x) => x.slug !== p.slug).slice(0, 2)
+    const idx = projects.findIndex((x) => x.slug === p.slug)
+    const others = [1, 2].map((k) => projects[(idx + k) % projects.length])
     const blocks = [
         { label: p.heading1, html: p.body1, figures: p.figures1, links: undefined },
         { label: p.heading2, html: p.body2, figures: p.figures2, links: p.prototypes },
