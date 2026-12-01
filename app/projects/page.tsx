@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import HeaderBar from "@/components/HeaderBar"
 import Nav from "@/components/Nav"
+import WordRain from "@/components/WordRain"
 import Reveal from "@/components/Reveal"
 import WorkCard from "@/components/WorkCard"
 import HeroImage from "@/components/HeroImage"
@@ -16,6 +17,7 @@ export default function ProjectsPage() {
         <>
             <section className="hero-sticky page-hero projects-hero">
                 <HeroImage src="/images/editorial-hero.jpg" opacity={0.7} />
+                <WordRain />
                 <Nav />
                 <div className="spacer" />
                 <div className="bottom-row">
@@ -28,7 +30,7 @@ export default function ProjectsPage() {
                             <span className="work-word accent">Work</span>
                         </Reveal>
                         <Reveal as="p" className="desc">
-                            Seven projects across UX/UI, physical products, responsible AI, spatial interaction, and visual storytelling.
+                            Eight projects across UX/UI, physical products, responsible AI, spatial interaction, and visual storytelling.
                         </Reveal>
                     </div>
                     <Reveal as="p" className="desc">

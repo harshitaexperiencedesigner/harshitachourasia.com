@@ -4,6 +4,7 @@ import ArrowLink from "../ArrowLink"
 import Accent from "../Accent"
 import HeroLoopVideo from "../HeroLoopVideo"
 import Nav from "../Nav"
+import WordRain from "../WordRain"
 import YearLines from "../YearLines"
 import { site } from "@/content/site"
 
@@ -15,6 +16,7 @@ export default function HomeHero() {
             <div className="video">
                 <HeroLoopVideo src={site.heroVideo} edgeFade={30} focus="50% 45%" />
             </div>
+            <WordRain />
             <Nav />
             <div className="spacer" />
             <motion.div

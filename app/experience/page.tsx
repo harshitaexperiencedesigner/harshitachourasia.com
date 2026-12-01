@@ -3,6 +3,7 @@ import Accent from "@/components/Accent"
 import HeaderBar from "@/components/HeaderBar"
 import HeroImage from "@/components/HeroImage"
 import Nav from "@/components/Nav"
+import WordRain from "@/components/WordRain"
 import Parallax from "@/components/Parallax"
 import Plus, { PlusColumn } from "@/components/Plus"
 import Reveal from "@/components/Reveal"
@@ -22,6 +23,7 @@ export default function ExperiencePage() {
         <>
             <section className="hero-sticky page-hero card-hero">
                 <HeroImage src="/images/editorial-hero.jpg" />
+                <WordRain />
                 <Nav />
                 <div className="spacer" />
                 <Reveal className="container">

@@ -2559,3 +2559,43 @@ textarea {
     width: 100%;
   }
 }
+
+/* ---------- word rain (hero backgrounds) ---------- */
+.word-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
+}
+/* keep the rain away from each hero's text */
+.word-rain {
+  --hole: radial-gradient(ellipse 0% 0% at 50% 50%, transparent, #000);
+  -webkit-mask-image: var(--hole), linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--hole), linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  mask-composite: intersect;
+}
+.home-hero .word-rain {
+  --hole: radial-gradient(ellipse 42% 34% at 30% 36%, transparent 55%, #000 100%);
+}
+.cs-hero .word-rain {
+  --hole: radial-gradient(ellipse 34% 20% at 50% 43%, transparent 50%, #000 100%);
+}
+.projects-hero .word-rain {
+  --hole: radial-gradient(ellipse 34% 26% at 22% 90%, transparent 50%, #000 100%);
+}
+.card-hero .word-rain {
+  --hole: radial-gradient(ellipse 34% 22% at 50% 45%, transparent 50%, #000 100%);
+}
+@media (max-width: 809px) {
+  .home-hero .word-rain,
+  .cs-hero .word-rain,
+  .card-hero .word-rain {
+    --hole: radial-gradient(ellipse 70% 30% at 50% 42%, transparent 50%, #000 100%);
+  }
+}

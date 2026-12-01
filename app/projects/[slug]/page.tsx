@@ -4,6 +4,7 @@ import ArrowLink from "@/components/ArrowLink"
 import HeaderBar from "@/components/HeaderBar"
 import HeroImage from "@/components/HeroImage"
 import Nav from "@/components/Nav"
+import WordRain from "@/components/WordRain"
 import Parallax from "@/components/Parallax"
 import { PlusColumn } from "@/components/Plus"
 import Reveal from "@/components/Reveal"
@@ -44,6 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ReadingProgress />
             <section className="hero-sticky page-hero cs-hero">
                 <HeroImage src={p.cover.src} alt={p.cover.alt} opacity={0.7} />
+                <WordRain />
                 <Nav />
                 <div className="spacer" />
                 <Reveal className="container">
