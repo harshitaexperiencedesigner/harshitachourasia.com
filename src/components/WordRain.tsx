@@ -45,7 +45,7 @@ export default function WordRain({
             return {
                 x,
                 y: fresh ? Math.random() * (H + word.length * STEP) : -Math.random() * H * 0.5,
-                speed: 3.5 + Math.random() * 5, // CSS px per frame at ~30fps → fast rain
+                speed: 1.2 + Math.random() * 1.4, // CSS px per frame at ~30fps → calm, steady rain
                 word,
             }
         }
@@ -79,7 +79,7 @@ export default function WordRain({
                     const t = (i + 1) / n
                     const head = i === n - 1
                     ctx.fillStyle = head ? "rgba(255,255,255,1)" : `rgba(150,190,240,${(0.18 + t * 0.72).toFixed(3)})`
-                    const ch = !head && Math.random() < 0.01 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
+                    const ch = !head && Math.random() < 0.002 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
                     ctx.fillText(ch, d.x, yy)
                 }
             }

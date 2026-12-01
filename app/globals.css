@@ -2611,7 +2611,12 @@ textarea {
   background: var(--black);
 }
 .contact .image .word-rain {
-  --hole: radial-gradient(ellipse 18% 14% at 50% 52%, transparent 40%, #000 100%);
+  z-index: 0;
+}
+.contact .contact-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 .card-hero .card {
   border: 1px solid rgba(232, 240, 247, 0.12);

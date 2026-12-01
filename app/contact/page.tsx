@@ -3,6 +3,8 @@ import Accent from "@/components/Accent"
 import ContactForm from "@/components/ContactForm"
 import Nav from "@/components/Nav"
 import WordRain from "@/components/WordRain"
+import HeroLoopVideo from "@/components/HeroLoopVideo"
+import { site } from "@/content/site"
 import Reveal from "@/components/Reveal"
 
 export const metadata: Metadata = {
@@ -18,11 +20,9 @@ export default function ContactPage() {
             <div className="container">
                 <Reveal className="image">
                     <WordRain />
-                    <svg className="mark" viewBox="0 0 208 147" aria-hidden="true">
-                        <rect x="0" y="40" width="62" height="62" rx="10" fill="#fff" />
-                        <rect x="106" y="0" width="102" height="102" rx="10" fill="#fff" />
-                        <rect x="62" y="102" width="44" height="45" rx="8" fill="#fff" />
-                    </svg>
+                    <div className="contact-video">
+                        <HeroLoopVideo src={site.heroVideo} edgeFade={30} focus="50% 45%" />
+                    </div>
                 </Reveal>
                 <div className="form-col">
                     <div className="form-top">
