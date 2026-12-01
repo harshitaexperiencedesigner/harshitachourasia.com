@@ -44,7 +44,7 @@ const bc = (file: string, w: number, h: number, y0: number, y1: number, alt: str
 const MT = (y0: number, y1: number, alt: string) => bc("1fd501209557869.6701952ddc26b.png", 1920, 21772, y0, y1, alt)
 const ICA = (y0: number, y1: number, alt: string) => bc("2d777a199116655.664c83d5ac927.png", 1920, 4614, y0, y1, alt)
 const ICL = (y0: number, y1: number, alt: string) => bc("b50d1b199116655.664c83d5adc89.jpg", 1920, 32374, y0, y1, alt)
-const CCV = (id: string) => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed`
+const CCV = (id: string) => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23111111`
 
 const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
 
