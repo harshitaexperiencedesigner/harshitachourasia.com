@@ -22,7 +22,9 @@ export default function ContactForm() {
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify({ ...data, _subject: subject, _template: "table" }),
             })
-            if (!res.ok) throw new Error(String(res.status))
+            const json = await res.json().catch(() => ({}))
+            // FormSubmit answers 200 with success "false" until the inbox owner activates the form
+            if (!res.ok || String(json.success) !== "true") throw new Error(json.message || String(res.status))
             setStatus("sent")
             form.reset()
         } catch {
