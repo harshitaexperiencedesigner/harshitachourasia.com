@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { useState } from "react"
 import { nav } from "@/content/site"
 import CtaCard from "./CtaCard"
+import { SocialIconButtons } from "./SocialIcons"
 import MenuVertical from "./MenuVertical"
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -42,6 +43,7 @@ export default function Nav() {
                     })}
                 </nav>
                 <div className="cta-wrap">
+                    <SocialIconButtons />
                     <CtaCard />
                 </div>
             </motion.header>
@@ -68,6 +70,7 @@ export default function Nav() {
                             </div>
                             <MenuVertical onNavigate={() => setOpen(false)} />
                             <CtaCard />
+                            <SocialIconButtons />
                         </motion.div>
                     ) : (
                         <motion.div

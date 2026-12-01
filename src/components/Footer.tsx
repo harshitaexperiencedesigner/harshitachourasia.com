@@ -6,6 +6,7 @@ import Reveal from "./Reveal"
 import YearLines from "./YearLines"
 import Accent from "./Accent"
 import { site } from "@/content/site"
+import { IconArrowLink } from "./SocialIcons"
 
 export default function Footer() {
     return (
@@ -21,11 +22,9 @@ export default function Footer() {
                     </Reveal>
                     <Reveal className="footer-actions">
                         <ArrowLink href="/contact" label="Contact me" />
-                        <div className="socials">
-                            <a href={site.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a>
-                            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                            <a href={site.resume} download>Resume ↓</a>
-                        </div>
+                        <IconArrowLink href={site.resume} label="Resume" kind="resume" />
+                        <IconArrowLink href={site.linkedin} label="LinkedIn" kind="linkedin" />
+                        <IconArrowLink href={site.behance} label="Behance" kind="behance" />
                     </Reveal>
                 </div>
                 <div className="right">
