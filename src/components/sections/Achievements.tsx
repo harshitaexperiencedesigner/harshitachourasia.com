@@ -11,7 +11,7 @@ export default function Achievements({ num = "(05)" }: { num?: string }) {
             <AchievementReel
                 images={achievements.map((a) => a.src)}
                 captions={achievements.map((a) => a.caption)}
-                height={300}
+                height={340}
                 gap={20}
                 radius={6}
                 speed={40}

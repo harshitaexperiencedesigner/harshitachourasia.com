@@ -34,7 +34,16 @@ export const internships = [
 
 // Achievement showreel. Add images to /public/images/achievements and list them here,
 // e.g. { src: "/images/achievements/appnova.jpg", caption: "Appnova 2026, 2nd place" }
-export const achievements: { src: string; caption: string }[] = []
+export const achievements: { src: string; caption: string }[] = [
+    { src: "/images/achievements/markers-cup.jpg", caption: "Markers Cup Topper" },
+    { src: "/images/achievements/cognizance.jpg", caption: "Cognizance Speaker" },
+    { src: "/images/achievements/painting-winner.jpg", caption: "Painting Contest Winner" },
+    { src: "/images/achievements/women-achiever.jpg", caption: "Women Achiever Award" },
+    { src: "/images/achievements/swimming.jpg", caption: "Swimming Bronze, IITR" },
+    { src: "/images/achievements/ux-workshop.jpg", caption: "Zomato UX Workshop" },
+    { src: "/images/achievements/graduation.jpg", caption: "B.Des Graduate" },
+    { src: "/images/achievements/teaching.jpg", caption: "Teaching Session" },
+]
 
 export const process = [
     {

@@ -20,14 +20,20 @@ function AchievementReelInner(p: Props) {
     const Tile = ({ s, i }: { s: string | null; i: number }) => (
         <figure style={{ margin: 0, flex: "0 0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
             {s ? (
-                <img src={s} alt={captions[i % Math.max(1, srcs.length)] || "Achievement"} draggable={false}
-                    style={{ height, width: "auto", display: "block", borderRadius: radius, objectFit: "cover", filter: mono ? "grayscale(1) contrast(1.05)" : undefined, transition: "filter .5s ease, transform .5s ease" }}
-                    onMouseEnter={(e) => { if (mono) e.currentTarget.style.filter = "none"; e.currentTarget.style.transform = "scale(1.02)" }}
-                    onMouseLeave={(e) => { if (mono) e.currentTarget.style.filter = "grayscale(1) contrast(1.05)"; e.currentTarget.style.transform = "none" }} />
+                <div style={{ position: "relative", height, borderRadius: radius, overflow: "hidden" }}
+                    onMouseEnter={(e) => { const im = e.currentTarget.firstChild as HTMLElement; if (mono) im.style.filter = "none"; im.style.transform = "scale(1.03)" }}
+                    onMouseLeave={(e) => { const im = e.currentTarget.firstChild as HTMLElement; if (mono) im.style.filter = "grayscale(1) contrast(1.05)"; im.style.transform = "none" }}>
+                    <img src={s} alt={captions[i % Math.max(1, srcs.length)] || "Achievement"} draggable={false} loading="lazy"
+                        style={{ height, width: "auto", display: "block", objectFit: "cover", filter: mono ? "grayscale(1) contrast(1.05)" : undefined, transition: "filter .5s ease, transform .6s ease" }} />
+                    {captions[i % Math.max(1, srcs.length)] ? (
+                        <figcaption style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "48px 16px 14px", background: "linear-gradient(to top, rgba(7,14,30,0.85), rgba(7,14,30,0))", font: "500 14px/1.3 'BDO Grotesk', 'Inter Variable', sans-serif", letterSpacing: "0.01em", color: "#e8f0f7" }}>
+                            {captions[i % srcs.length]}
+                        </figcaption>
+                    ) : null}
+                </div>
             ) : (
                 <div style={{ height, width: Math.round(height * 1.4), borderRadius: radius, border: "1px dashed rgba(232,240,247,0.25)", display: "grid", placeItems: "center", color: "rgba(232,240,247,0.45)", font: "13px/1.4 sans-serif" }}>Add image</div>
             )}
-            {s && captions[i % Math.max(1, srcs.length)] ? <figcaption style={{ font: "400 13px/1.4 'BDO Grotesk', sans-serif", letterSpacing: "0.02em", color: "rgba(232,240,247,0.55)" }}>{captions[i % srcs.length]}</figcaption> : null}
         </figure>
     )
     const strip = (k: string) => (
