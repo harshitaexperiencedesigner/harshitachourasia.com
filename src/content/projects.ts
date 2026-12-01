@@ -262,7 +262,7 @@ export const projects: Project[] = [
     gallery: [],
     figures1: {
       0: [{ src: BE + "109e4d199116655.664c83d5ad39b.jpg", alt: "ImmersiCall at a glance" }],
-      1: [ICL(2120, 3280, "How common homesickness is"), ICL(3300, 4240, "Causes and symptoms")],
+      1: [ICL(2120, 3280, "How common homesickness is"), ICL(3300, 4360, "Causes and symptoms")],
       2: [ICL(4420, 6180, "Survey: what people miss and how homesickness affects them")],
       3: [ICL(6500, 8250, "Can VR ease homesickness? What people said")],
     },
