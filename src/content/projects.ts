@@ -4,7 +4,7 @@
 const fr = (file: string) => `https://framerusercontent.com/images/${file}`
 
 // crop: show only rows y0..y1 of a tall source image (source pixel units, w × h = full image size)
-export type Img = { src: string; alt: string; crop?: { w: number; h: number; y0: number; y1: number } }
+export type Img = { src: string; alt: string; crop?: { w: number; h: number; y0: number; y1: number }; html?: string }
 
 export type ProtoLink = { href: string; label: string; kind: "figma" | "web" }
 
@@ -44,6 +44,36 @@ const bc = (file: string, w: number, h: number, y0: number, y1: number, alt: str
 const MT = (y0: number, y1: number, alt: string) => bc("1fd501209557869.6701952ddc26b.png", 1920, 21772, y0, y1, alt)
 const ICL = (y0: number, y1: number, alt: string) => bc("b50d1b199116655.664c83d5adc89.jpg", 1920, 32374, y0, y1, alt)
 const CCV = (id: string) => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23111111`
+
+// A graphic drawn in code (styled in globals.css under "case-study graphics")
+const g = (id: string, alt: string, html: string): Img => ({ src: "#" + id, alt, html })
+
+const ANOVA_STATS = `<div class="viz-stats">
+  <div><span class="n">17%</span><span class="l">of platelet units discarded over three years across 50 Telangana blood banks</span></div>
+  <div><span class="n">58%</span><span class="l">of those discards caused by expiry before use</span></div>
+  <div><span class="n">5–7</span><span class="l">days of shelf life, only with constant agitation at 20–24°C</span></div>
+</div>
+<div class="viz-chain"><span>No agitation in transit</span><i>→</i><span>Platelets clot within hours</span><i>→</i><span>Unit discarded</span></div>`
+
+const ANOVA_SPECS = `<div class="viz-specs">
+  <div><span class="n">5.5 kg</span><span class="l">Backpack form, carried on foot or by bike</span></div>
+  <div><span class="n">60 CPM</span><span class="l">Continuous, counter-balanced agitation</span></div>
+  <div><span class="n">20–24°C</span><span class="l">Held by passive aerospace-grade insulation</span></div>
+  <div><span class="n">22 h</span><span class="l">Battery life for the longest rural routes</span></div>
+</div>`
+
+const ANOVA_BALANCE = `<div class="viz-balance"><svg viewBox="0 0 560 220" role="img" aria-label="Two platforms moving in opposite directions">
+  <rect x="140" y="20" width="280" height="180" rx="10" fill="none" stroke="rgba(232,240,247,.25)"/>
+  <rect x="190" y="58" width="180" height="34" rx="4" fill="rgba(232,240,247,.08)" stroke="#e8f0f7"/>
+  <rect x="190" y="128" width="180" height="34" rx="4" fill="rgba(232,240,247,.08)" stroke="#e8f0f7"/>
+  <path d="M230 75h90m-12-8 12 8-12 8" fill="none" stroke="#e8f0f7" stroke-width="2"/>
+  <path d="M330 145h-90m12-8-12 8 12 8" fill="none" stroke="#e8f0f7" stroke-width="2"/>
+  <text x="20" y="80" fill="rgba(232,240,247,.6)" font-size="13">Platform A →</text>
+  <text x="20" y="150" fill="rgba(232,240,247,.6)" font-size="13">← Platform B</text>
+  <text x="440" y="105" fill="#e8f0f7" font-size="14">Forces cancel:</text>
+  <text x="440" y="125" fill="rgba(232,240,247,.6)" font-size="13">bags move,</text>
+  <text x="440" y="143" fill="rgba(232,240,247,.6)" font-size="13">backpack stays still</text>
+</svg></div>`
 
 const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
 
@@ -236,12 +266,12 @@ export const projects: Project[] = [
     text2: "68% of India is rural while blood banks sit in cities; safe transit decides whether a donation reaches the patient.",
     gallery: [],
     figures1: {
-      0: [c("anova-spoilage", "Why platelets are wasted: no agitation, clotting, expiry")],
+      0: [g("anova-stats", "Rai et al., Cureus, Dec 2025 (50 blood banks, Telangana)", ANOVA_STATS), c("anova-bloodbank", "Inside a blood bank, platelets rest on a powered agitator. On the road, they don’t.")],
     },
     figures2: {
-      0: [c("anova-prototype", "The A-NOVA prototype and its key specs")],
-      1: [c("anova-agitation", "Counter-balanced dual-platform agitation")],
-      2: [c("anova-status", "Proof of concept and prototype builds")],
+      0: [g("anova-specs", "Prototype targets, validated in proof-of-concept testing", ANOVA_SPECS)],
+      1: [g("anova-balance", "Counter-balanced dual-platform agitation", ANOVA_BALANCE), c("anova-cad", "Mechanism CAD: gear-driven dual platforms on bearings")],
+      2: [c("anova-build", "Assembling the agitation mechanism"), c("anova-backpack", "Mechanism fitted inside the backpack")],
     },
   },
   {

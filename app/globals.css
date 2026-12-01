@@ -2208,3 +2208,84 @@ textarea {
   height: 100%;
   border: 0;
 }
+
+/* ---------- case-study graphics (drawn in code) ---------- */
+.cs-graphic {
+  border: 1px solid rgba(232, 240, 247, 0.12);
+  border-radius: 6px;
+  padding: 32px;
+  background: rgba(232, 240, 247, 0.02);
+  color: var(--ice);
+}
+.cs-graphic .n {
+  display: block;
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: var(--ice);
+}
+.cs-graphic .l {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ice-55);
+}
+.viz-stats,
+.viz-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.viz-specs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+}
+.viz-stats > div,
+.viz-specs > div {
+  border-top: 1px solid rgba(232, 240, 247, 0.16);
+  padding-top: 18px;
+}
+.viz-chain {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 14px;
+}
+.viz-chain span {
+  padding: 8px 14px;
+  border: 1px solid rgba(232, 240, 247, 0.2);
+  border-radius: 999px;
+}
+.viz-chain span:last-child {
+  border-color: rgba(232, 240, 247, 0.5);
+}
+.viz-chain i {
+  font-style: normal;
+  color: var(--ice-55);
+}
+.viz-balance svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+@media (max-width: 809px) {
+  .cs-graphic {
+    padding: 22px;
+  }
+  .viz-stats {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .cs-graphic .n {
+    font-size: 30px;
+    white-space: nowrap;
+  }
+  .viz-specs {
+    gap: 24px 18px;
+  }
+}

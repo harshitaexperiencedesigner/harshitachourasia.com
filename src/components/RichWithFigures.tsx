@@ -14,6 +14,9 @@ export default function RichWithFigures({ html, figures = {}, layout = "below" }
                     <div className="cs-figs">
                     {(figures[i] || []).map((f) => (
                         <Reveal as="span" className="cs-figure" key={f.src + (f.crop ? f.crop.y0 : "")}>
+                            {f.html ? (
+                                <div className="cs-graphic" dangerouslySetInnerHTML={{ __html: f.html }} />
+                            ) : (
                             <a href={f.src} target="_blank" rel="noopener" aria-label={`Open full size: ${f.alt}`}>
                                 {f.crop ? (
                                     <span
@@ -30,6 +33,7 @@ export default function RichWithFigures({ html, figures = {}, layout = "below" }
                                     <img src={f.src} alt={f.alt} loading="lazy" />
                                 )}
                             </a>
+                            )}
                             <span className="caption body-2">{f.alt}</span>
                         </Reveal>
                     ))}
