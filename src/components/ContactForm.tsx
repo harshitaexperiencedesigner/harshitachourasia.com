@@ -11,20 +11,28 @@ export default function ContactForm() {
         const form = e.currentTarget
         const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>
         const subject = `Portfolio enquiry${data.category ? `: ${data.category}` : ""} from ${data.firstName} ${data.lastName}`
-        if (!site.contactEmail) {
+        if (!site.web3formsKey) {
             setStatus("error")
             return
         }
         setStatus("sending")
         try {
-            const res = await fetch(`https://formsubmit.co/ajax/${site.contactEmail}`, {
+            const res = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify({ ...data, _subject: subject, _template: "table" }),
+                body: JSON.stringify({
+                    access_key: site.web3formsKey,
+                    subject,
+                    from_name: `${data.firstName} ${data.lastName}`.trim(),
+                    name: `${data.firstName} ${data.lastName}`.trim(),
+                    email: data.email,
+                    category: data.category,
+                    message: data.message,
+                    botcheck: "",
+                }),
             })
             const json = await res.json().catch(() => ({}))
-            // FormSubmit answers 200 with success "false" until the inbox owner activates the form
-            if (!res.ok || String(json.success) !== "true") throw new Error(json.message || String(res.status))
+            if (!res.ok || json.success !== true) throw new Error(json.message || String(res.status))
             setStatus("sent")
             form.reset()
         } catch {
@@ -59,13 +67,13 @@ export default function ContactForm() {
                     </select>
                 </Reveal>
                 <Reveal className="field">
-                    <label className="body-2" htmlFor="email">Email</label>
-                    <input id="email" name="email" type="email" placeholder="Your email" autoComplete="email" />
+                    <label className="body-2" htmlFor="email">Email*</label>
+                    <input id="email" name="email" type="email" required placeholder="Your email" autoComplete="email" />
                 </Reveal>
             </div>
             <Reveal className="field">
-                <label className="body-2" htmlFor="message">Message</label>
-                <textarea id="message" name="message" placeholder="Tell me about your idea" />
+                <label className="body-2" htmlFor="message">Message*</label>
+                <textarea id="message" name="message" required placeholder="Tell me about your idea" />
             </Reveal>
             <Reveal style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <button className="arrow-link full" type="submit" disabled={status === "sending"}>
