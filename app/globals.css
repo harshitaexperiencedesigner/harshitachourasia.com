@@ -630,30 +630,34 @@ textarea {
 }
 .home-hero .intro {
   position: absolute;
-  top: 190px;
+  top: 120px;
+  bottom: 110px;
   left: var(--pad);
-  width: 620px;
+  width: min(620px, 48vw);
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: center;
+  gap: 0;
 }
 .home-hero .headline {
-  font-size: 48px;
-  line-height: 1em;
-  letter-spacing: -1px;
+  font-size: 52px;
+  line-height: 1.16;
+  letter-spacing: -1.2px;
+  margin-bottom: 28px;
   font-weight: 400;
   color: var(--white);
 }
 .home-hero .supporting {
-  font-size: 16px;
-  line-height: 1.45em;
-  color: rgba(255, 255, 255, 0.86);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.72);
 }
 .home-hero .actions {
   display: flex;
-  gap: 48px;
-  padding: 24px 0;
+  gap: 40px;
+  padding: 44px 0 0;
 }
 .home-hero .bottom {
   position: relative;
@@ -681,6 +685,7 @@ textarea {
   .home-hero .intro {
     position: relative;
     top: auto;
+    bottom: auto;
     left: auto;
     width: 100%;
   }
@@ -696,8 +701,12 @@ textarea {
   }
 }
 @media (max-width: 809px) {
+  .home-hero .headline {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
   .home-hero .supporting {
-    font-size: 14px;
+    font-size: 15px;
   }
   .home-hero .actions {
     flex-direction: column;
@@ -2574,7 +2583,7 @@ textarea {
 /* home: rain sits behind the hand visual and fades out under the headline */
 .home-hero .word-rain {
   z-index: 0;
-  --hole: radial-gradient(ellipse 42% 34% at 30% 36%, transparent 55%, #000 100%);
+  --hole: radial-gradient(ellipse 44% 36% at 30% 50%, transparent 55%, #000 100%);
 }
 .home-hero .video {
   z-index: 1;
@@ -2589,10 +2598,12 @@ textarea {
   --hole: radial-gradient(ellipse 42% 48% at 50% 55%, transparent 62%, #000 100%);
 }
 @media (max-width: 809px) {
-  .home-hero .word-rain,
   .cs-hero .word-rain,
   .card-hero .word-rain {
     --hole: radial-gradient(ellipse 70% 30% at 50% 42%, transparent 50%, #000 100%);
+  }
+  .home-hero .word-rain {
+    --hole: radial-gradient(ellipse 90% 34% at 40% 30%, transparent 60%, #000 100%);
   }
 }
 /* plain heroes: same black as the home hero, word rain only */
