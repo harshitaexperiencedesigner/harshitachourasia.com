@@ -18,7 +18,7 @@ const STEP = 15 // vertical distance between stacked letters
 
 export default function WordRain({
     words = QUALITIES,
-    opacity = 0.8,
+    opacity = 1,
     className = "",
 }: {
     words?: string[]
@@ -78,7 +78,10 @@ export default function WordRain({
                     if (yy < 0 || yy > H + STEP) continue
                     const t = (i + 1) / n
                     const head = i === n - 1
-                    ctx.fillStyle = head ? "rgba(255,255,255,1)" : `rgba(150,190,240,${(0.18 + t * 0.72).toFixed(3)})`
+                    // trail stays quiet; only the falling head letter is bright, with a soft glow
+                    ctx.fillStyle = head ? "rgba(255,255,255,0.95)" : `rgba(150,190,240,${(0.06 + t * 0.26).toFixed(3)})`
+                    ctx.shadowBlur = head ? 8 : 0
+                    ctx.shadowColor = "rgba(170,210,255,0.9)"
                     const ch = !head && Math.random() < 0.002 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
                     ctx.fillText(ch, d.x, yy)
                 }
