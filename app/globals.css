@@ -2568,7 +2568,6 @@ textarea {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  image-rendering: pixelated;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
 }
@@ -2580,8 +2579,13 @@ textarea {
   mask-image: var(--hole), linear-gradient(to bottom, transparent 0%, #000 18%, #000 75%, transparent 100%);
   mask-composite: intersect;
 }
+/* home: rain sits behind the hand visual and fades out under the headline */
 .home-hero .word-rain {
+  z-index: 0;
   --hole: radial-gradient(ellipse 42% 34% at 30% 36%, transparent 55%, #000 100%);
+}
+.home-hero .video {
+  z-index: 1;
 }
 .cs-hero .word-rain {
   --hole: radial-gradient(ellipse 34% 20% at 50% 43%, transparent 50%, #000 100%);

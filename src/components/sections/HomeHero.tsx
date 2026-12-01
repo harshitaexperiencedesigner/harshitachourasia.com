@@ -13,10 +13,10 @@ const ease = [0.22, 1, 0.36, 1] as const
 export default function HomeHero() {
     return (
         <section className="hero-sticky collapse-md home-hero">
+            <WordRain />
             <div className="video">
                 <HeroLoopVideo src={site.heroVideo} edgeFade={30} focus="50% 45%" />
             </div>
-            <WordRain />
             <Nav />
             <div className="spacer" />
             <motion.div

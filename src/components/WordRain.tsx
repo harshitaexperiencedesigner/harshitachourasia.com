@@ -10,14 +10,15 @@ export const QUALITIES = [
     "COLLABORATIVE", "VISIONARY", "ADAPTABLE", "CURIOUS", "THOUGHTFUL", "INDEFATIGABLE",
 ]
 
-type Drop = { x: number; y: number; speed: number; word: string; trail: number; next: number }
+type Drop = { x: number; y: number; speed: number; word: string; len: number }
 
-const PIXEL = 2 // each canvas pixel is drawn as a 2×2 block → the pixel-rain look
-const CELL = 9 // character cell in canvas pixels (≈ 18px on screen)
+const COL = 26 // column spacing in CSS px
+const SIZE = 12 // font size in CSS px
+const TRACK = 3 // extra letter spacing in CSS px
 
 export default function WordRain({
     words = QUALITIES,
-    opacity = 0.55,
+    opacity = 0.8,
     className = "",
 }: {
     words?: string[]
@@ -35,53 +36,68 @@ export default function WordRain({
 
         let W = 0
         let H = 0
+        let dpr = 1
         let drops: Drop[] = []
+        const font = `300 ${SIZE}px "Inter Variable", "Inter", system-ui, sans-serif`
+        const widths = new Map<string, number[]>()
+        const charWidths = (w: string) => {
+            let cw = widths.get(w)
+            if (!cw) {
+                ctx.font = font
+                cw = [...w].map((ch) => ctx.measureText(ch).width + TRACK)
+                widths.set(w, cw)
+            }
+            return cw
+        }
         const pick = () => words[Math.floor(Math.random() * words.length)]
         const newDrop = (x: number, fresh: boolean): Drop => {
             const word = pick()
+            const len = charWidths(word).reduce((a, b) => a + b, 0)
             return {
                 x,
-                y: fresh ? Math.random() * (H + word.length * CELL) : -Math.random() * H * 0.25,
-                speed: 0.7 + Math.random() * 1.3, // canvas px per frame
+                y: fresh ? Math.random() * (H + len) : -Math.random() * H * 0.3,
+                speed: 0.6 + Math.random() * 1.1, // CSS px per frame (~30fps)
                 word,
-                trail: word.length,
-                next: 0,
+                len,
             }
         }
 
         const resize = () => {
             const r = canvas.getBoundingClientRect()
-            W = Math.max(1, Math.round(r.width / PIXEL))
-            H = Math.max(1, Math.round(r.height / PIXEL))
-            canvas.width = W
-            canvas.height = H
-            ctx.font = `${CELL - 2}px ui-monospace, Menlo, Consolas, monospace`
-            ctx.textAlign = "center"
-            ctx.textBaseline = "top"
-            const cols = Math.floor(W / CELL)
+            dpr = Math.min(2, window.devicePixelRatio || 1)
+            W = Math.max(1, r.width)
+            H = Math.max(1, r.height)
+            canvas.width = Math.round(W * dpr)
+            canvas.height = Math.round(H * dpr)
+            widths.clear()
+            const cols = Math.floor(W / COL)
             drops = []
             for (let c = 0; c < cols; c++) {
-                // leave some columns empty so it breathes
-                if (Math.random() < 0.8) drops.push(newDrop(c * CELL + CELL / 2, true))
+                if (Math.random() < 0.7) drops.push(newDrop(c * COL + COL / 2, true))
             }
         }
 
         const draw = () => {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
             ctx.clearRect(0, 0, W, H)
+            ctx.font = font
+            ctx.textBaseline = "middle"
             for (const d of drops) {
-                const head = Math.floor(d.y / CELL)
-                // the word reads top-to-bottom; the head letter is brightest
-                for (let i = 0; i < d.trail; i++) {
-                    const row = head - i
-                    const letterIndex = d.word.length - 1 - i
-                    const yy = row * CELL
-                    if (yy < -CELL || yy > H) continue
-                    const a = i === 0 ? 1 : Math.max(0.12, 0.85 - (i / d.trail) * 0.75)
-                    ctx.fillStyle = i === 0 ? `rgba(255,255,255,${a})` : `rgba(140,180,230,${a})`
-                    // occasional glitch: a random letter flickers in
-                    const ch = Math.random() < 0.015 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[letterIndex]
-                    ctx.fillText(ch, d.x, yy)
+                // the word runs top-to-bottom like a book spine; its bottom end (the head) is brightest
+                const cw = charWidths(d.word)
+                ctx.save()
+                ctx.translate(d.x, d.y - d.len)
+                ctx.rotate(Math.PI / 2)
+                let off = 0
+                for (let i = 0; i < d.word.length; i++) {
+                    const t = (i + 1) / d.word.length
+                    const head = i === d.word.length - 1
+                    ctx.fillStyle = head ? "rgba(255,255,255,0.95)" : `rgba(170,200,235,${(0.2 + t * 0.7).toFixed(3)})`
+                    const ch = !head && Math.random() < 0.006 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
+                    ctx.fillText(ch, off, 0)
+                    off += cw[i]
                 }
+                ctx.restore()
             }
         }
 
@@ -89,37 +105,31 @@ export default function WordRain({
             for (let k = 0; k < drops.length; k++) {
                 const d = drops[k]
                 d.y += d.speed
-                if (d.y - d.trail * CELL > H) drops[k] = newDrop(d.x, false)
+                if (d.y - d.len > H) drops[k] = newDrop(d.x, false)
             }
             draw()
         }
 
-        resize()
+        const start = () => {
+            resize()
+            if (reduce) draw()
+        }
+        start()
         let raf = 0
         let visible = true
         let last = 0
         const loop = (t: number) => {
             raf = requestAnimationFrame(loop)
             if (!visible || document.hidden) return
-            if (t - last < 33) return // ~30fps is plenty for rain
+            if (t - last < 33) return
             last = t
             step()
         }
-        if (reduce) {
-            // one still frame, spread across the screen
-            drops.forEach((d) => (d.y = Math.random() * H))
-            draw()
-        } else {
-            raf = requestAnimationFrame(loop)
-        }
+        if (!reduce) raf = requestAnimationFrame(loop)
+        // re-measure once the web font has loaded
+        document.fonts?.ready.then(start)
 
-        const ro = new ResizeObserver(() => {
-            resize()
-            if (reduce) {
-                drops.forEach((d) => (d.y = Math.random() * H))
-                draw()
-            }
-        })
+        const ro = new ResizeObserver(start)
         ro.observe(canvas)
         const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
         io.observe(canvas)
