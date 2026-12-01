@@ -409,12 +409,10 @@ textarea {
   .nav .menu {
     gap: 32px;
   }
-  .nav .cta-card {
-    width: 280px;
-  }
 }
 .nav .cta-card {
   flex: none;
+  width: 300px;
 }
 .menu-item {
   display: flex;
@@ -452,6 +450,7 @@ textarea {
 .footer-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 28px 40px;
 }
 .social-icons {

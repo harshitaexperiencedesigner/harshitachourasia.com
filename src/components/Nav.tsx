@@ -43,7 +43,6 @@ export default function Nav() {
                     })}
                 </nav>
                 <div className="cta-wrap">
-                    <SocialIconButtons />
                     <CtaCard />
                 </div>
             </motion.header>
