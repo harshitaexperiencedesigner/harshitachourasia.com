@@ -3,7 +3,10 @@ export const site = {
     role: "UX Designer",
     url: "https://harshitachourasia-five.vercel.app",
     // Where contact-form messages are sent. Leave empty to fall back to opening the visitor's email app.
-    contactEmail: "",
+    contactEmail: "harshitaexperiencedesigner00@gmail.com",
+    resume: "/Harshita-Chourasia-Resume.pdf",
+    behance: "https://www.behance.net/harshitchouras2",
+    linkedin: "https://www.linkedin.com/in/harshita-chourasia/",
     heroVideo: "https://framerusercontent.com/assets/9UuE5TP40emMbmpRYKecGZB36yM.mp4",
 }
 

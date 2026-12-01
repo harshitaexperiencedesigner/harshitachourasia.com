@@ -429,6 +429,63 @@ textarea {
   width: 22%;
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+}
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 9px 14px;
+  border: 1px solid rgba(232, 240, 247, 0.3);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  background: rgba(7, 14, 30, 0.35);
+  backdrop-filter: blur(6px);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.resume-btn:hover {
+  background: var(--white);
+  color: #070e1e;
+  border-color: var(--white);
+}
+.resume-btn svg {
+  transition: transform 0.3s var(--ease);
+}
+.resume-btn:hover svg {
+  transform: translateY(2px);
+}
+.nav-mobile .bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-mobile .panel .resume-btn {
+  align-self: flex-start;
+}
+.footer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.footer .socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 14px;
+}
+.footer .socials a {
+  color: var(--white-65);
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.footer .socials a:hover {
+  color: var(--white);
+  border-color: var(--white);
 }
 .nav-mobile {
   display: none;
@@ -1066,7 +1123,7 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 70px;
+  gap: 36px;
 }
 .footer > * {
   width: 100%;
@@ -1087,7 +1144,7 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 32px;
 }
 .footer .left .content {
   display: flex;
@@ -1110,7 +1167,7 @@ textarea {
 }
 .footer .hands {
   max-width: 1100px;
-  height: 340px;
+  height: 200px;
 }
 .footer .details {
   display: flex;
@@ -1129,7 +1186,7 @@ textarea {
     max-width: 460px;
   }
   .footer .hands {
-    height: 300px;
+    height: 180px;
   }
   .footer .details {
     justify-content: space-between;
@@ -1138,13 +1195,13 @@ textarea {
 }
 @media (max-width: 809px) {
   .footer {
-    gap: 50px;
+    gap: 28px;
   }
   .footer .heading {
     font-size: 40px;
   }
   .footer .hands {
-    height: 200px;
+    height: 130px;
   }
 }
 

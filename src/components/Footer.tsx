@@ -5,6 +5,7 @@ import Plus from "./Plus"
 import Reveal from "./Reveal"
 import YearLines from "./YearLines"
 import Accent from "./Accent"
+import { site } from "@/content/site"
 
 export default function Footer() {
     return (
@@ -18,8 +19,13 @@ export default function Footer() {
                         </h2>
                         <p className="supporting">Available for internships, collaborations, and design opportunities.</p>
                     </Reveal>
-                    <Reveal>
+                    <Reveal className="footer-actions">
                         <ArrowLink href="/contact" label="Contact me" />
+                        <div className="socials">
+                            <a href={site.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a>
+                            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <a href={site.resume} download>Resume ↓</a>
+                        </div>
                     </Reveal>
                 </div>
                 <div className="right">
