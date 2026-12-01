@@ -11,28 +11,25 @@ export default function ContactForm() {
         const form = e.currentTarget
         const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>
         const subject = `Portfolio enquiry${data.category ? `: ${data.category}` : ""} from ${data.firstName} ${data.lastName}`
-        if (!site.web3formsKey) {
+        if (!site.formEndpoint) {
             setStatus("error")
             return
         }
         setStatus("sending")
         try {
-            const res = await fetch("https://api.web3forms.com/submit", {
+            const res = await fetch(site.formEndpoint, {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify({
-                    access_key: site.web3formsKey,
-                    subject,
-                    from_name: `${data.firstName} ${data.lastName}`.trim(),
                     name: `${data.firstName} ${data.lastName}`.trim(),
                     email: data.email,
-                    category: data.category,
+                    category: data.category || "Not specified",
                     message: data.message,
-                    botcheck: "",
+                    _subject: subject,
                 }),
             })
             const json = await res.json().catch(() => ({}))
-            if (!res.ok || json.success !== true) throw new Error(json.message || String(res.status))
+            if (!res.ok || json.ok !== true) throw new Error(json.error || String(res.status))
             setStatus("sent")
             form.reset()
         } catch {
