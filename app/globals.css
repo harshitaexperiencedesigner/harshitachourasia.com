@@ -1156,8 +1156,8 @@ textarea {
   width: 180px;
 }
 .footer .hands {
-  max-width: 1100px;
-  height: 200px;
+  max-width: 1300px;
+  height: 360px;
 }
 .footer .details {
   display: flex;
@@ -1176,7 +1176,7 @@ textarea {
     max-width: 460px;
   }
   .footer .hands {
-    height: 180px;
+    height: 300px;
   }
   .footer .details {
     justify-content: space-between;
@@ -1191,7 +1191,10 @@ textarea {
     font-size: 40px;
   }
   .footer .hands {
-    height: 130px;
+    height: 200px;
+    width: calc(100% + 48px);
+    max-width: none;
+    margin: 0 -24px;
   }
 }
 

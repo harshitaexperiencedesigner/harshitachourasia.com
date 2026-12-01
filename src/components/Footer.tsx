@@ -1,7 +1,6 @@
 import ArrowLink from "./ArrowLink"
 import MenuVertical from "./MenuVertical"
 import PixelHands from "./PixelHands"
-import Plus from "./Plus"
 import Reveal from "./Reveal"
 import YearLines from "./YearLines"
 import Accent from "./Accent"
@@ -32,11 +31,6 @@ export default function Footer() {
             </div>
             <div className="hands">
                 <PixelHands color="#E8F0F7" reach={26} float={6} scatter vignette={0.5} bias={0} leftFade={0.15} rightFade={0.15} />
-            </div>
-            <div className="details" aria-hidden="true">
-                <Plus />
-                <Plus small />
-                <Plus />
             </div>
             <div className="bottom">
                 <YearLines />
