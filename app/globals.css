@@ -432,41 +432,6 @@ textarea {
   align-items: center;
   gap: 16px;
 }
-.resume-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-  padding: 9px 14px;
-  border: 1px solid rgba(232, 240, 247, 0.3);
-  border-radius: 999px;
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: var(--white);
-  background: rgba(7, 14, 30, 0.35);
-  backdrop-filter: blur(6px);
-  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-.resume-btn:hover {
-  background: var(--white);
-  color: #070e1e;
-  border-color: var(--white);
-}
-.resume-btn svg {
-  transition: transform 0.3s var(--ease);
-}
-.resume-btn:hover svg {
-  transform: translateY(2px);
-}
-.nav-mobile .bar-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.nav-mobile .panel .resume-btn {
-  align-self: flex-start;
-}
 .footer-actions {
   display: flex;
   flex-direction: column;
@@ -594,11 +559,10 @@ textarea {
 .cta-card .squares {
   width: 14px;
   height: 14px;
-  transform: rotate(10deg);
   transition: transform 0.4s var(--ease);
 }
 .cta-card:hover .squares {
-  transform: rotate(10deg) translate(2px, -2px);
+  transform: translateY(2px);
 }
 .nav-mobile .cta-card {
   max-width: none;

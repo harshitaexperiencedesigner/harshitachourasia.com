@@ -6,7 +6,6 @@ import { useState } from "react"
 import { nav } from "@/content/site"
 import CtaCard from "./CtaCard"
 import MenuVertical from "./MenuVertical"
-import ResumeButton from "./ResumeButton"
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -43,7 +42,6 @@ export default function Nav() {
                     })}
                 </nav>
                 <div className="cta-wrap">
-                    <ResumeButton />
                     <CtaCard />
                 </div>
             </motion.header>
@@ -69,7 +67,6 @@ export default function Nav() {
                                 </Link>
                             </div>
                             <MenuVertical onNavigate={() => setOpen(false)} />
-                            <ResumeButton />
                             <CtaCard />
                         </motion.div>
                     ) : (
@@ -85,12 +82,9 @@ export default function Nav() {
                                 <i />
                                 <i />
                             </button>
-                            <div className="bar-right">
-                                <ResumeButton />
-                                <Link href="/" className="logo">
-                                    HC
-                                </Link>
-                            </div>
+                            <Link href="/" className="logo">
+                                HC
+                            </Link>
                         </motion.div>
                     )}
                 </AnimatePresence>

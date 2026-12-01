@@ -1,22 +1,21 @@
-import Link from "next/link"
+import { site } from "@/content/site"
 
 export default function CtaCard() {
     return (
-        <Link href="/contact" className="cta-card">
-            <img className="photo" src="/images/harshita.jpg" alt="Harshita Chourasia" width={72} height={72} />
+        <a href={site.resume} download="Harshita-Chourasia-Resume.pdf" className="cta-card" aria-label="Download Harshita Chourasia's resume (PDF)">
+            <img className="photo" src="/images/harshita.jpg" alt="" width={72} height={72} />
             <span className="content">
                 <span className="head body-2">
-                    <span>Meet the DESIGNER</span>
+                    <span>Get my RESUME</span>
                     <svg className="squares" viewBox="0 0 14 14" aria-hidden="true">
-                        <rect x="6" y="1" width="7" height="7" fill="rgba(232,240,247,0.55)" />
-                        <rect x="1" y="7.5" width="5.5" height="5.5" fill="rgba(232,240,247,0.55)" />
+                        <path d="M7 1.5v8M3.8 6.5 7 9.7l3.2-3.2M2.5 12.5h9" fill="none" stroke="rgba(232,240,247,0.7)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                 </span>
                 <span className="body-2 muted" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                     <span>Harshita Chourasia</span>
-                    <span>UX Enthusiast</span>
+                    <span>UX Designer · PDF</span>
                 </span>
             </span>
-        </Link>
+        </a>
     )
 }
