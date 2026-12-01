@@ -1,10 +1,21 @@
+import { stats, chain, chips, steps, tiles, columns, table, quotes, statement, tree, timeline, senses, join } from "./graphics"
+
 // Case studies. Copied from the Framer CMS ("Work" collection).
 // Gallery GIFs are still served from Framer's CDN until the originals are added to /public/images.
 
 const fr = (file: string) => `https://framerusercontent.com/images/${file}`
 
 // crop: show only rows y0..y1 of a tall source image (source pixel units, w × h = full image size)
-export type Img = { src: string; alt: string; crop?: { w: number; h: number; y0: number; y1: number }; html?: string }
+export type Img = {
+  src: string
+  alt: string
+  // show only part of a large board (source pixels; w × h = full board size)
+  crop?: { w: number; h: number; y0: number; y1: number; x0?: number; x1?: number }
+  // a graphic drawn in code instead of an image
+  html?: string
+  // half width: two sit side by side on desktop
+  half?: boolean
+}
 
 export type ProtoLink = { href: string; label: string; kind: "figma" | "web" }
 
@@ -43,6 +54,7 @@ const BE = "https://mir-s3-cdn-cf.behance.net/project_modules/1400/"
 const bc = (file: string, w: number, h: number, y0: number, y1: number, alt: string): Img => ({ src: BE + file, alt, crop: { w, h, y0, y1 } })
 const MT = (y0: number, y1: number, alt: string) => bc("1fd501209557869.6701952ddc26b.png", 1920, 21772, y0, y1, alt)
 const ICL = (y0: number, y1: number, alt: string) => bc("b50d1b199116655.664c83d5adc89.jpg", 1920, 32374, y0, y1, alt)
+const ICS = (y0: number, y1: number, alt: string): Img => ({ ...ICL(y0, y1, alt), crop: { w: 1920, h: 32374, y0, y1, x0: 360, x1: 1590 }, half: true })
 const CCV = (id: string) => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23111111`
 
 // A graphic drawn in code (styled in globals.css under "case-study graphics")
@@ -107,12 +119,12 @@ export const projects: Project[] = [
     gallery: [],
     prototypes: [{ href: PROTO.msil, label: "Figma prototype", kind: "figma" }],
     figures1: {
-      0: [c("msil-3", "Who the app is for: everyday drivers, families, cab owners and other car users")],
-      3: [c("msil-5", "The fixed system capabilities: 64 presets, 5 brightness levels, pulse effect, 5 speed levels, custom colour wheel and 6 themes")],
-      5: [c("msil-6", "Benchmarking Suzuki Connect and Philips Hue, and the design decision taken from each finding")],
+      0: [g("msil-users", "Who the app is for", join(chips(["Everyday drivers", "Families", "Cab owners", "Other car users"]), statement("The controls should be easy to understand without requiring users to learn a new system.", "Key design need")))],
+      3: [g("msil-system", "The engineering system dictated the possibilities; the design job was to make it understandable", stats([{ n: "64", l: "presets" }, { n: "5", l: "brightness levels" }, { n: "Pulse", l: "effect" }, { n: "5", l: "speed levels" }, { n: "Wheel", l: "custom colour" }, { n: "6", l: "themes" }], 3))],
+      5: [g("msil-bench", "Benchmarking Suzuki Connect and Philips Hue: research to design decisions", table(["What I found", "What it meant", "What I did"], [["Many colour options", "Too many choices feel overwhelming", "Grouped colours into clear presets"], ["Different lighting modes", "Users need to instantly understand the difference", "Separated the structure into Presets, Custom and Themes"], ["Everyday users", "Controls need to be immediately recognisable", "Used familiar control patterns and simple labels"]]))],
     },
     figures2: {
-      0: [c("msil-7", "Information flow: Presets, Custom Wheel and Themes"), c("msil-8", "User flow from opening the app to saving a lighting setup")],
+      0: [g("msil-ia", "Information flow: three simple ways to customise", tree("Main app", [{ t: "Presets", d: "Predefined colours + brightness + pulse" }, { t: "Custom wheel", d: "Choose your own custom colour" }, { t: "Themes", d: "Ready-made lighting combinations" }])), c("msil-8", "User flow from opening the app to saving a lighting setup")],
       1: [c("msil-9", "Early UX exploration, Layout 1: everything on one screen"), c("msil-13", "Layout 4: progressive disclosure that users explored on their own")],
       2: [c("msil-15", "Two UX directions compared on core tasks; Version 02 won")],
       3: [c("msil-17", "UI direction A, inspired by Suzuki Connect’s dark theme"), c("msil-18", "UI direction B, Dark FrostGlow mood"), c("msil-20", "Final Home, Presets screen in locked, steady and pulse states"), c("msil-21", "Final Home, Custom colour wheel states"), c("msil-22", "Final Home, Themes in pulse and blend states")],
@@ -141,12 +153,12 @@ export const projects: Project[] = [
     prototypes: [{ href: PROTO.vida, label: "Figma prototype", kind: "figma" }],
     figures1: {
       0: [c("vida-4", "From the hardware team’s scooter to UX decisions and the final kiosk output")],
-      1: [c("vida-5", "The questions riders ask while charging")],
-      4: [c("vida-7", "Benchmarking IONITY and Electrify America"), c("vida-8", "Benchmarking WiTricity, WiPowerOne and Porsche"), c("vida-10", "Four patterns that stood out from the benchmark")],
+      1: [g("vida-questions", "The technology was new. The interaction shouldn’t feel new.", chain(["Is my scooter connected?", "Is it aligned to charge?", "Is charging active?", "How long will it take?", "How much charge will I get?", "How to stop charging?"], "Questions riders ask while charging"))],
+      4: [c("vida-7", "Benchmarking IONITY and Electrify America"), c("vida-8", "Benchmarking WiTricity, WiPowerOne and Porsche"), g("vida-patterns", "Users need to know what the vehicle is doing, how far charging has progressed, and what they can do next", tiles([{ k: "01", t: "Status first", d: "Charging status needs to be visible immediately." }, { k: "02", t: "Alignment matters", d: "Alignment is important for wireless charging." }, { k: "03", t: "Show progress", d: "Users need clear progress information." }, { k: "04", t: "Clear states", d: "Start, active, pause and completion need distinct states." }]))],
     },
     figures2: {
-      0: [c("vida-11", "The information the kiosk should communicate")],
-      1: [c("vida-12", "The real charging journey, from arrive to complete"), c("vida-13", "Low fidelity states: inactive, alignment, ready, charging, paused, complete")],
+      0: [g("vida-info", "What the kiosk should communicate", chips(["Vehicle / charging connection", "Alignment status", "Battery %", "Estimated time", "Range estimate", "Charging power", "Start / pause / stop", "Charging status"]))],
+      1: [g("vida-journey", "The real charging journey", timeline(["Arrive", "Detect", "Align", "Confirm", "Start", "Charging", "Pause / stop", "Complete"], "Designed around the actual charging journey, not isolated screens.")), c("vida-13", "Low fidelity states: inactive, alignment, ready, charging, paused, complete")],
       2: [c("vida-14", "Starting from VIDA’s design language"), c("vida-15", "Bento layouts with Z pattern reading and interaction zones"), c("vida-16", "Layouts inspired by VIDA’s iconic headlight"), c("vida-17", "Funky versus minimal direction; minimal chosen")],
       3: [c("vida-18", "Final kiosk states: stand by, alignment error, ready, charging, FOD error and complete"), c("vida-19", "Components, states and screen behaviour for development"), c("vida-21", "The kiosk at EICMA, Milan")],
     },
@@ -175,10 +187,10 @@ export const projects: Project[] = [
       0: [c("viso-3", "Persona 1: Pinky Kaur, homemaker")],
       1: [c("viso-4", "Persona 2: Seema Sharma, working woman")],
       2: [c("viso-6", "Gaming trends: Candy Crush and Ludo King audiences in India")],
-      4: [c("viso-5", "Market analysis of existing finance learning apps"), c("viso-7", "Gaps found in how women learn about money")],
+      4: [c("viso-5", "Market analysis of existing finance learning apps"), g("viso-gaps", "Gaps found in how women learn about money", join(columns([{ t: "Learning", items: ["Educational gap at school and college level", "Complex financial jargon creates a steep learning curve", "Passive learning through videos and blogs fails to engage", "Generic advice ignores women’s specific life stages and goals"] }, { t: "Life", items: ["Fear of loss prevents experimenting with real money", "Working women and homemakers lack time for traditional courses", "Generational gaps leave women without financial role models"] }]), statement("Women need a fun and engaging way of learning about finance and investment so they can manage their own finances independently.", "Insight")))],
     },
     figures2: {
-      0: [c("viso-9", "The solution: a story driven learning journey")],
+      0: [g("viso-solution", "The solution: a story-driven learning journey", join(statement("A story-driven learning app for Indian millennial women with low or no financial literacy, using Candy Crush-style game mechanics and familiar Indian games to make financial education engaging, accessible and relevant.", "Solution"), steps([{ t: "Create your avatar" }, { t: "Learn step by step" }, { t: "Earn rewards and prizes" }, { t: "Complete quests" }, { t: "Compete in challenges" }])))],
       1: [c("viso-10", "Information architecture"), c("viso-11", "Gaming mechanics: story quests, levels and rewards")],
       2: [c("viso-12", "Daily challenges, progressive learning and risk and loss simulation")],
       4: [c("viso-13", "Visual system: logo, Baloo type, colours, components and characters"), c("viso-14", "High fidelity screens"), c("viso-15", "Working prototype"), c("viso-17", "2nd place at APPNOVA, Cognizance IIT Roorkee 2026")],
@@ -238,7 +250,15 @@ export const projects: Project[] = [
     gallery: [],
     prototypes: [{ href: PROTO.safegatherDashboard, label: "Live dashboard", kind: "web" }, { href: PROTO.safegatherSos, label: "SOS app prototype", kind: "figma" }],
     figures1: {
-      1: [c("safegather-2", "Challenge, gap, users and opportunity")],
+      1: [g("sg-framing", "Challenge, urgency, gap and opportunity", join(tiles([
+        { t: "Challenge", d: "Undetected crowd surges lead to preventable tragedies (Kumbh Mela 2025 stampede, 30+ dead) because authorities lack early warning." },
+        { t: "Urgency", d: "India hosts 40+ mega-events a year; manual radio monitoring will keep failing at scale." },
+        { t: "Gap", d: "Enterprise AI (NEC, PruTech) costs millions, needs pristine internet and lacks local-language support." },
+        { t: "Opportunity", d: "Azure AI and edge computing make predictive crowd intelligence possible on a grassroots budget." },
+      ]), columns([
+        { t: "Attendees in dense crowds", items: ["Often speak only Hindi; can’t navigate English-only helplines", "No simple way to trigger an SOS when trapped in a crush"] },
+        { t: "Police and authorities", items: ["Rely on delayed, manual radio updates", "No real-time view of crowd density, so rerouting is reactive"] },
+      ])))],
     },
     figures2: {
       0: [c("safegather-3", "The SafeGather AI ecosystem: drones, CCTV, IoT and the SOS app feeding Azure")],
@@ -294,19 +314,37 @@ export const projects: Project[] = [
     text2: "Lead with the emotional need, then choose technology that serves it, not the other way round.",
     gallery: [],
     figures1: {
-      0: [{ src: BE + "109e4d199116655.664c83d5ad39b.jpg", alt: "ImmersiCall at a glance" }],
-      1: [ICL(2120, 3280, "How common homesickness is"), ICL(3300, 4360, "Causes and symptoms")],
-      2: [ICL(4420, 6180, "Survey: what people miss and how homesickness affects them")],
-      3: [ICL(6500, 8250, "Can VR ease homesickness? What people said")],
+      1: [g("ic-problem", "Homesickness at a glance", join(
+        stats([{ n: "63%", l: "of people say they have felt homesick" }], 1),
+        columns([
+          { t: "Causes", items: ["Unable to visit family", "Heavy workload", "Unmet expectations of campus life", "Little control over their environment"] },
+          { t: "Symptoms", items: ["Low energy and motivation", "Trouble sleeping", "More drug or alcohol use", "Changes in appetite"] },
+        ])))],
+      2: [g("ic-survey", "Survey responses", join(
+        `<p class="viz-title">What do you miss most about home?</p>` + stats([{ n: "73%", l: "family gatherings" }, { n: "54%", l: "emotional support from family" }, { n: "42%", l: "familiar surroundings and pets" }]),
+        `<p class="viz-title">How does homesickness affect you?</p>` + stats([{ n: "30%", l: "sleep problems" }, { n: "34%", l: "trouble concentrating" }], 3)))],
+      3: [g("ic-voices", "Open responses to “Can VR ease your homesickness?”", quotes(["VR is a good choice", "I need an app with live holographic visuals and recording features", "It would be a crazy experience", "Fostering closer connections", "Help alleviate feelings of loneliness", "Providing comfort and support to those in need"]))],
     },
     figures2: {
-      0: [ICL(8440, 9360, "Design question")],
-      1: [ICL(9640, 11400, "Emerging technology and the senses calls leave out")],
+      0: [g("ic-hmw", "Design question", statement("How might we address homesickness and loneliness among bachelors living away from home by nurturing emotional connections and support through immersive technology?", "How might we"))],
+      1: [g("ic-senses", "Senses engaged by today’s calls, and the technology explored", join(
+        `<p class="viz-title">Senses a voice or video call reaches</p>` + senses(["Sight", "Hearing"]),
+        tiles([
+          { t: "Epidermal VR", d: "A thin haptic layer on the skin that simulates touch." },
+          { t: "Holo-tile floor", d: "An omnidirectional treadmill floor for walking in VR without moving." },
+          { t: "AR calls", d: "Holographic projections of family members in your own room." },
+          { t: "VR calls with simulations", d: "Real-time surroundings plus sensory cues to make distance feel smaller." },
+        ])))],
       2: [ICL(18470, 20170, "Introducing ImmersiCall")],
-      3: [ICL(20310, 22250, "The four pillars")],
+      3: [g("ic-pillars", "The four pillars", tiles([
+        { k: "01", t: "Human imitation", d: "A lifelike presence of the other person." },
+        { k: "02", t: "Environment replication", d: "Their real room, rebuilt from a 360° camera." },
+        { k: "03", t: "Sensory simulation", d: "Touch added through haptics." },
+        { k: "04", t: "Holo-tile floor", d: "Walk through the space while staying in place." },
+      ]))],
       4: [ICL(22900, 24990, "Design system and information architecture")],
       5: [ICL(25150, 26900, "Low-fidelity wireframes")],
-      6: [ICL(27000, 32374, "Final flow: home, contacts, dialing, connected")],
+      6: [ICS(27200, 28230, "1. Headset home screen: open ImmersiCall"), ICS(28570, 29590, "2. Contacts: pick who to call"), ICS(29940, 30960, "3. Dialing: wait for them to join"), ICS(31300, 32374, "4. Connected inside their room")],
     },
     prototypes: [{ href: "https://cloud.protopie.io/p/d80d9213df2aea649e530c23", label: "View ProtoPie prototype", kind: "web" }],
     videos: [
@@ -334,12 +372,19 @@ export const projects: Project[] = [
     text2: "Re-run the watchlist task on the prototype and compare time, taps and errors with the 53-second baseline.",
     gallery: [],
     figures1: {
-      0: [MT(1150, 2140, "Project journey")],
+      0: [g("mt-journey", "Project journey", timeline(["App selection", "Micro-interactions", "As-is task flow", "Usability testing", "Problem statement", "Ideation", "Final task flow", "Prototype"]))],
       2: [MT(3290, 4280, "Existing design system")],
-      3: [MT(4600, 5230, "Trigger, rules, feedback, loops & modes")],
+      3: [g("mt-model", "How we analysed each micro-interaction", tiles([
+        { k: "01", t: "Trigger", d: "What starts it: a tap, a swipe or a system event." },
+        { k: "02", t: "Rules", d: "What happens once it starts." },
+        { k: "03", t: "Feedback", d: "How the user knows it worked." },
+        { k: "04", t: "Loops & modes", d: "How it behaves over time or in other states." },
+      ], 4))],
       4: [MT(5460, 9720, "As-is task flow: splash to watchlist")],
-      5: [MT(9880, 10770, "What users said during testing")],
-      6: [MT(11030, 12920, "Quantitative and secondary data")],
+      5: [g("mt-voices", "What users said during testing", quotes(["Where is the back button!?", "How should I add this to watchlist!?", "Where is Watchlist page!?", "Why is it not filling by itself?", "Why Autofill not working here!", "I can’t read info!", "How to access details of this series!?"]))],
+      6: [g("mt-data", "Usability test (watchlist task) and secondary research", join(
+        stats([{ n: "53 s", l: "time taken" }, { n: "10", l: "taps" }, { n: "2", l: "errors" }, { n: "2/5", l: "difficulty" }], 4),
+        chips(["Family-friendly content", "Watch-history recommendations", "Watchlist management", "Subtitles & audio tracks", "More content variety", "Better media player"], "What users want")))],
     },
     figures2: {
       0: [MT(13440, 15490, "Splash animation and new-series pop-up")],

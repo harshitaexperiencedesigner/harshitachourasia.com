@@ -1,6 +1,18 @@
 import type { Img } from "@/content/projects"
 import Reveal from "./Reveal"
 
+const cropStyle = (c: NonNullable<Img["crop"]>, src: string) => {
+    const x0 = c.x0 ?? 0
+    const cw = (c.x1 ?? c.w) - x0
+    const ch = c.y1 - c.y0
+    return {
+        aspectRatio: `${cw} / ${ch}`,
+        backgroundImage: `url(${src})`,
+        backgroundSize: `${((c.w / cw) * 100).toFixed(3)}% auto`,
+        backgroundPosition: `${c.w === cw ? 0 : ((x0 / (c.w - cw)) * 100).toFixed(3)}% ${((c.y0 / Math.max(1, c.h - ch)) * 100).toFixed(3)}%`,
+    }
+}
+
 const splitBlocks = (html: string) => html.match(/<(p|ul|ol)>[\s\S]*?<\/\1>/g) || [html]
 
 /** Case-study text where each paragraph is followed by its own research, wireframe or prototype images. */
@@ -13,7 +25,7 @@ export default function RichWithFigures({ html, figures = {}, layout = "below" }
                     {(figures[i] || []).length > 0 && (
                     <div className="cs-figs">
                     {(figures[i] || []).map((f) => (
-                        <Reveal as="span" className="cs-figure" key={f.src + (f.crop ? f.crop.y0 : "")}>
+                        <Reveal as="span" className={"cs-figure" + (f.half ? " half" : "")} key={f.src + (f.crop ? f.crop.y0 : "")}>
                             {f.html ? (
                                 <div className="cs-graphic" dangerouslySetInnerHTML={{ __html: f.html }} />
                             ) : (
@@ -24,9 +36,7 @@ export default function RichWithFigures({ html, figures = {}, layout = "below" }
                                         role="img"
                                         aria-label={f.alt}
                                         style={{
-                                            aspectRatio: `${f.crop.w} / ${f.crop.y1 - f.crop.y0}`,
-                                            backgroundImage: `url(${f.src})`,
-                                            backgroundPosition: `0 ${((f.crop.y0 / Math.max(1, f.crop.h - (f.crop.y1 - f.crop.y0))) * 100).toFixed(3)}%`,
+                                            ...cropStyle(f.crop, f.src),
                                         }}
                                     />
                                 ) : (
