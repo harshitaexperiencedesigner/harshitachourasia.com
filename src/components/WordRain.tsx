@@ -79,12 +79,21 @@ export default function WordRain({
                     const t = (i + 1) / n
                     const head = i === n - 1
                     // trail stays quiet; only the falling head letter is bright, with a soft glow
-                    ctx.fillStyle = head ? "rgba(255,255,255,0.95)" : `rgba(150,190,240,${(0.06 + t * 0.26).toFixed(3)})`
-                    ctx.shadowBlur = head ? 8 : 0
-                    ctx.shadowColor = "rgba(170,210,255,0.9)"
+                    ctx.fillStyle = head ? "rgba(225,238,255,0.55)" : `rgba(150,190,240,${(0.05 + t * 0.22).toFixed(3)})`
+                    ctx.shadowBlur = head ? 10 : 0
+                    ctx.shadowColor = "rgba(150,200,255,0.55)"
                     const ch = !head && Math.random() < 0.002 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
                     ctx.fillText(ch, d.x, yy)
                 }
+                // shooting-star spark: a tiny glowing pixel leading each word
+                const sy = d.y + 5
+                if (sy > 0 && sy < H) {
+                    ctx.shadowBlur = 12
+                    ctx.shadowColor = "rgba(160,210,255,0.8)"
+                    ctx.fillStyle = "rgba(235,245,255,0.7)"
+                    ctx.fillRect(Math.round(d.x - 1), Math.round(sy), 2, 2)
+                }
+                ctx.shadowBlur = 0
             }
         }
 
