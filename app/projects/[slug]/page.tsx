@@ -86,11 +86,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                                         </span>
                                     )}
                                 </div>
-                                {inline ? (
-                                    <RichWithFigures html={b.html} figures={b.figures} layout={p.figureLayout} />
-                                ) : (
-                                    <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b.html }} />
-                                )}
+                                <div className="cs-body">
+                                    {inline ? (
+                                        <RichWithFigures html={b.html} figures={b.figures} layout={p.figureLayout} />
+                                    ) : (
+                                        <div className="rich body-1" dangerouslySetInnerHTML={{ __html: b.html }} />
+                                    )}
+                                    {bi === 1 && p.videos && p.videos.length > 0 && (
+                                        <div className="cs-videos">
+                                            {p.videos.map((v) => (
+                                                <div className="cs-video" key={v.src}>
+                                                    <iframe src={v.src} title={v.title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                         ))}
                         <div className="cs-block">

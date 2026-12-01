@@ -3,7 +3,8 @@
 
 const fr = (file: string) => `https://framerusercontent.com/images/${file}`
 
-export type Img = { src: string; alt: string }
+// crop: show only rows y0..y1 of a tall source image (source pixel units, w × h = full image size)
+export type Img = { src: string; alt: string; crop?: { w: number; h: number; y0: number; y1: number } }
 
 export type ProtoLink = { href: string; label: string; kind: "figma" | "web" }
 
@@ -33,7 +34,17 @@ export type Project = {
   figureLayout?: "below" | "side"
   // Prototype buttons shown under the "Design response" heading
   prototypes?: ProtoLink[]
+  // Embedded walkthrough videos (iframe URLs) shown after "Design response"
+  videos?: { src: string; title: string }[]
 }
+
+const BE = "https://mir-s3-cdn-cf.behance.net/project_modules/1400/"
+// A section of a long Behance board: y0..y1 in the board's original pixels
+const bc = (file: string, w: number, h: number, y0: number, y1: number, alt: string): Img => ({ src: BE + file, alt, crop: { w, h, y0, y1 } })
+const MT = (y0: number, y1: number, alt: string) => bc("1fd501209557869.6701952ddc26b.png", 1920, 21772, y0, y1, alt)
+const ICA = (y0: number, y1: number, alt: string) => bc("2d777a199116655.664c83d5ac927.png", 1920, 4614, y0, y1, alt)
+const ICL = (y0: number, y1: number, alt: string) => bc("b50d1b199116655.664c83d5adc89.jpg", 1920, 32374, y0, y1, alt)
+const CCV = (id: string) => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed`
 
 const c = (file: string, alt: string): Img => ({ src: `/images/cases/${file}.jpg`, alt })
 
@@ -235,25 +246,79 @@ export const projects: Project[] = [
     slug: "immersicall",
     rollNo: "(07)",
     title: "ImmersiCall",
-    category: "Spatial UX / VR",
-    year: "2025",
-    cover: { src: "/images/immersicall.jpg", alt: "ImmersiCall shared spatial communication concept" },
-    description: `<p>A speculative spatial-UX concept exploring how shared virtual environments could make long-distance family calls feel more embodied.</p>`,
-    largeTitle: "A spatial calling concept that treats emotional connection as shared presence, not only a video feed.",
+    category: "AR/VR · Interaction Design",
+    year: "2024",
+    cover: { src: "https://mir-s3-cdn-cf.behance.net/projects/original/224346199116655.Y3JvcCw4MDgsNjMyLDAsMA.jpg", alt: "ImmersiCall: the future of VR calling" },
+    description: `<p>A VR calling concept that uses immersive technology to make calls feel engaging and emotionally close: simulating familiar surroundings and natural VR interactions so people feel present together, even miles apart.</p><p><strong>Tools:</strong> Figma, ProtoPie, Illustrator, Photoshop.</p>`,
+    largeTitle: "A VR call that brings home closer, designed for people living far from family.",
     heading1: "(Research & framing)",
-    body1: `<p>Objective — Explore how people living away from family might feel more present with loved ones and familiar places.</p><p>Research — Secondary framing around homesickness, scenario development, and technology exploration; no primary study or usability test is documented. “Bobby” is a design scenario, not a validated persona.</p><p>Insight — Connection may depend on remembered environments and embodied cues as much as seeing a face.</p><p>Problem — How might a call convey shared presence rather than a flat video feed?</p>`,
+    body1: `<p><strong>Brief.</strong> Choose an industry for futuristic technology, research it, ideate and build a final prototype. We picked telecommunication, which has moved from smoke signals and carrier pigeons to the telephone, the internet, social media and now AR/VR.</p><p><strong>The gap.</strong> Voice and video calls connect two people but lack the depth needed for a strong emotional connection, especially between parents and children or close friends, which leaves people anxious and homesick.</p><p><strong>Homesickness.</strong> It sits where nostalgia, place attachment and topophilia meet. 63% of people say they have felt it, and it shows up as sadness, anxiety, poor sleep, appetite changes and trouble concentrating.</p><p><strong>Insights.</strong> 73% miss family gatherings, 54% miss emotional support and 42% miss familiar surroundings and pets; 30% report sleep problems and 34% struggle to concentrate. Most people still see voice and video calls as the best way to stay in touch, and many were open to VR.</p>`,
     heading2: "(Design response)",
-    body2: `<p>Process — Storyboarding and speculative system mapping connected a 360° camera, VR headset, phone, locomotion, and optional haptic ideas to a calling interface.</p><p>Challenge — Build emotional presence without letting hardware novelty obscure privacy, comfort, or accessibility constraints.</p><p>Solution — Contact selection, incoming-call flows, environmental reconstruction, shared spatial context, and multisensory cues.</p><p>Unique value — Communication UI becomes an embodied, place-based experience instead of a floating video screen.</p>`,
+    body2: `<p><strong>How might we</strong> address homesickness and loneliness among bachelors living away from home by nurturing emotional connection and support through immersive technology?</p><p><strong>Emerging tech.</strong> Today’s calls engage only sight and hearing. We explored epidermal VR for touch, a holo-tile treadmill floor, AR calls and VR calls with simulated surroundings.</p><p><strong>Scenario.</strong> A storyboard follows someone living far from family who misses everyday moments at home, and how an immersive call could put them back in the room.</p><p><strong>Introducing ImmersiCall.</strong> VR and a 360° camera recreate the caller’s surroundings in real time, so you feel you are really there, and a holo-tile floor lets you walk through the space while staying in place. Its pillars: human imitation, environment replication, sensory simulation and the holo-tile floor.</p><p><strong>Design system &amp; structure.</strong> Navy and pink, Roboto, a simple icon set and an information architecture for setup, contacts, calls and settings, tested first as low-fi wireframes.</p><p><strong>Task flow.</strong> From the headset’s home screen the user opens ImmersiCall, picks a contact, waits on the dialing screen, and the call connects inside a reconstructed room.</p>`,
     heading3: "(Reflection)",
     title1: "Trade-off / next test",
-    text1: "Speculative concept; desirability, feasibility, privacy, comfort, and accessibility remain untested.",
+    text1: "Desirability, feasibility, privacy, comfort and accessibility of the hardware setup still need testing with real users.",
     title2: "Design lesson",
     text2: "Separate emotional desirability from technical feasibility before adding hardware.",
-    gallery: [
-      { src: fr("7xIU6SC1c0ttdW5twOzt6IOrfE.gif"), alt: "ImmersiCall distance and flat calling context" },
-      { src: fr("rEP07r0tTQeoYedqmK7RwnPoos.gif"), alt: "ImmersiCall spatial-presence mapping" },
-      { src: fr("i1tctGiW59jTbF7X8ptlePhH7Ak.gif"), alt: "ImmersiCall shared volumetric communication environment" },
-      { src: fr("DZDLv5NLGMSrnRBIxA2vLUMNfcM.gif"), alt: "ImmersiCall case study progression" },
+    gallery: [],
+    figures1: {
+      0: [ICA(0, 1100, "Project brief"), ICA(1100, 3950, "The evolution of communication")],
+      1: [ICA(3950, 4614, "What current technology lacks")],
+      2: [ICL(250, 4047, "Homesickness: causes, symptoms and how common it is")],
+      3: [ICL(4400, 8094, "Survey insights and attitudes to VR")],
+    },
+    figures2: {
+      0: [ICL(8150, 9400, "How might we statement")],
+      1: [ICL(9550, 11400, "Emerging tech and the five senses"), ICL(12100, 16187, "Ideations: human touch, holo-tile floor, AR and VR calls")],
+      2: [ICL(16187, 17450, "Scenario storyboard")],
+      3: [ICL(18400, 22300, "Introducing ImmersiCall and why it matters"), { src: BE + "109e4d199116655.664c83d5ad39b.jpg", alt: "ImmersiCall poster" }],
+      4: [ICL(22850, 26950, "Design system, information architecture and low-fi wireframes")],
+      5: [ICL(27000, 32374, "Task flow: home, contacts, dialing, call connected")],
+    },
+    prototypes: [{ href: "https://cloud.protopie.io/p/d80d9213df2aea649e530c23", label: "View ProtoPie prototype", kind: "web" }],
+    videos: [
+      { src: CCV("KDCeB8EbL7e"), title: "ImmersiCall walkthrough 1" },
+      { src: CCV("2hwPMD64gP-"), title: "ImmersiCall walkthrough 2" },
+    ],
+  },
+  {
+    slug: "amazon-minitv",
+    rollNo: "(08)",
+    title: "Amazon miniTV",
+    category: "Interaction Design · Micro-interactions",
+    year: "2024",
+    cover: { src: "https://mir-s3-cdn-cf.behance.net/projects/original/1cee70209557869.Y3JvcCwxMzU5LDEwNjIsMCwxMw.png", alt: "Amazon miniTV micro-interaction redesign" },
+    description: `<p>We evaluated Amazon miniTV’s interface, especially its micro-interactions, and redesigned them with user-centred principles to make the experience friendlier and more engaging.</p><p><strong>Team:</strong> Harshita Chourasia with Tilak Verma. <strong>Tools:</strong> Figma, ProtoPie, Illustrator.</p>`,
+    largeTitle: "Redesigning Amazon miniTV’s micro-interactions so every tap gives clear, delightful feedback.",
+    heading1: "(Research & framing)",
+    body1: `<p><strong>Brief.</strong> Study a digital interface, especially its micro-interactions, and use design principles to make them more user-friendly and creative. The journey ran from app selection and micro-interaction mapping to an as-is task flow, usability testing, a problem statement, ideation, a final task flow and the prototype.</p><p><strong>The app.</strong> Amazon miniTV, launched in May 2021, is a free, ad-supported video platform inside the Amazon app and website, with the latest web series and content across genres.</p><p><strong>Existing design system.</strong> We documented its buttons, Amazon Ember typography, icon set and colour palette of hot pink on deep purples and blacks, as the base for the redesign.</p><p><strong>Micro-interactions</strong> are actions built around one single task. We analysed each one through its trigger, rules, feedback, and loops &amp; modes.</p><p><strong>As-is task flow.</strong> Scenario: Pulkit, a high-school student, wants to watch “Gutar Gu” after a friend recommends it, but can’t watch right now, so he plans to read about it and add it to his watchlist. We mapped every screen from splash to search, results, video page and watchlist.</p><p><strong>Usability testing.</strong> Users kept asking where the back button and watchlist were, how to add a series, why autofill didn’t work, and why they couldn’t read the details.</p><p><strong>Data.</strong> The watchlist task took 53 seconds, 10 taps and 2 errors (difficulty 2/5). Secondary research showed people want family-friendly content, recommendations from watch history, better watchlist management, subtitles and audio tracks, more variety and a better media player.</p>`,
+    heading2: "(Design response)",
+    body2: `<p><strong>Ideation.</strong> We redesigned the interactions behind the failed tasks, starting with a playful splash animation of the miniTV set and the Amazon smile, and a pop-up that highlights new series on the home screen.</p><p><strong>Watchlist with feedback.</strong> Tapping + adds a title to the watchlist: the icon turns into a tick, changes colour and travels to the watchlist tab in the navigation bar, so users always know where it went.</p><p><strong>Video page.</strong> Swipe down to get back to the video, feedback while scrubbing the timeline, and messages that drop in from the top replace hidden controls.</p><p><strong>Navigation.</strong> A hamburger menu in the header lists every category, and the watchlist page gets its own fun interaction.</p><p><strong>Outcome.</strong> By prioritising user feedback, the redesign makes miniTV’s micro-interactions intuitive and engaging, setting a new standard for engagement on the platform.</p>`,
+    heading3: "(Reflection)",
+    title1: "What changed",
+    text1: "Clear feedback on every key action: adding to the watchlist, going back, scrubbing and browsing categories.",
+    title2: "Next test",
+    text2: "Re-run the watchlist task on the prototype and compare time, taps and errors with the 53-second baseline.",
+    gallery: [],
+    figures1: {
+      0: [MT(150, 2200, "Project brief and journey")],
+      1: [MT(2200, 3200, "Amazon miniTV at a glance")],
+      2: [MT(3250, 4250, "Existing design system")],
+      3: [MT(4550, 5250, "Trigger, rules, feedback, loops & modes")],
+      4: [MT(5443, 9700, "As-is task flow")],
+      5: [MT(9850, 10800, "What users said during testing")],
+      6: [MT(10900, 12950, "Quantitative and secondary data")],
+    },
+    figures2: {
+      0: [MT(13050, 15450, "Ideation: splash animation and new-series pop-up")],
+      1: [MT(15450, 17450, "Add to watchlist: tick, colour change and fly to the nav")],
+      2: [MT(17450, 19550, "Video page interactions")],
+      3: [MT(19600, 21772, "Category menu and watchlist")],
+    },
+    prototypes: [{ href: "https://cloud.protopie.io/p/2d7e1806c3892327ff9b4c4f", label: "View ProtoPie prototype", kind: "web" }],
+    videos: [
+      { src: CCV("U4PFjLWTzfR"), title: "Amazon miniTV prototype walkthrough 1" },
+      { src: CCV("TutKYSCyKxX"), title: "Amazon miniTV prototype walkthrough 2" },
     ],
   },
 ]
