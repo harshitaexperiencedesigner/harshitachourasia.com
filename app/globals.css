@@ -1736,13 +1736,13 @@ textarea {
   width: 100%;
   max-width: var(--max);
   display: flex;
-  gap: 64px;
-  align-items: flex-start;
+  gap: 72px;
+  align-items: stretch;
 }
 .contact .image {
   position: relative;
   flex: 1;
-  height: 720px;
+  min-height: 600px;
   border-radius: 5px;
   overflow: hidden;
   background: var(--black);
@@ -1757,64 +1757,71 @@ textarea {
 }
 .contact .form-col {
   flex: 1;
-  padding-top: 80px;
+  padding: 24px 0;
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  justify-content: center;
+  gap: 48px;
 }
 .contact .form-top {
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 18px;
 }
 .contact .title {
   font-size: 44px;
-  line-height: 1.1em;
-  font-weight: 600;
+  line-height: 1.12;
+  font-weight: 400;
   letter-spacing: -0.03em;
 }
 .contact .lede {
-  max-width: 350px;
-  font-size: 12px;
-  line-height: 16.2px;
-  letter-spacing: -0.5px;
-  font-weight: 600;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--ice-55);
 }
 .contact form {
   display: flex;
   flex-direction: column;
-  gap: 50px;
+  gap: 32px;
+}
+.contact form > :last-child {
+  margin-top: 8px;
 }
 .contact .pair {
   display: flex;
-  gap: 20px;
+  gap: 28px;
 }
 .contact .field {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
+}
+.contact .field label {
+  font-size: 13px;
+  color: var(--ice-55);
 }
 .contact input,
 .contact select,
 .contact textarea {
   width: 100%;
-  height: 40px;
+  height: 44px;
   padding: 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--white-16);
   border-radius: 0;
-  font-size: 12px;
-  line-height: 19.2px;
-  letter-spacing: -0.5px;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--white);
   outline: none;
   transition: border-color 0.3s var(--ease);
 }
 .contact textarea {
-  height: 100px;
-  padding-top: 10px;
+  height: 110px;
+  padding-top: 12px;
   resize: vertical;
 }
 .contact select {
@@ -1839,19 +1846,6 @@ textarea {
 .contact textarea:focus {
   border-color: var(--white-50);
 }
-.contact .send {
-  width: 100%;
-  height: 40px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--white-16);
-  color: var(--white);
-  cursor: pointer;
-  transition: background 0.3s var(--ease);
-}
-.contact .send:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
 .contact .status {
   font-size: 12px;
   color: var(--ice-55);
@@ -1863,7 +1857,8 @@ textarea {
   .contact .image {
     width: 100%;
     flex: none;
-    height: 560px;
+    min-height: 0;
+    height: 520px;
   }
   .contact .form-col {
     width: 100%;
@@ -2678,4 +2673,16 @@ textarea {
 /* unselected dropdown reads like the other placeholders */
 .contact select:has(option[value=""]:checked) {
   color: var(--ice-55);
+}
+@media (max-width: 809px) {
+  .contact .title {
+    font-size: 32px;
+  }
+  .contact .pair {
+    flex-direction: column;
+    gap: 32px;
+  }
+  .contact .image {
+    height: 380px;
+  }
 }
