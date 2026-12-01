@@ -262,7 +262,7 @@ export const projects: Project[] = [
     gallery: [],
     figures1: {
       0: [{ src: BE + "109e4d199116655.664c83d5ad39b.jpg", alt: "ImmersiCall at a glance" }],
-      1: [ICL(2120, 3280, "How common homesickness is"), ICL(3300, 4120, "Causes and symptoms")],
+      1: [ICL(2120, 3280, "How common homesickness is"), ICL(3300, 4240, "Causes and symptoms")],
       2: [ICL(4420, 6180, "Survey: what people miss and how homesickness affects them")],
       3: [ICL(6500, 8250, "Can VR ease homesickness? What people said")],
     },
@@ -302,15 +302,15 @@ export const projects: Project[] = [
     gallery: [],
     figures1: {
       0: [MT(1150, 2140, "Project journey")],
-      2: [MT(3290, 4210, "Existing design system")],
-      3: [MT(4760, 5180, "Trigger, rules, feedback, loops & modes")],
+      2: [MT(3290, 4280, "Existing design system")],
+      3: [MT(4600, 5230, "Trigger, rules, feedback, loops & modes")],
       4: [MT(5460, 9720, "As-is task flow: splash to watchlist")],
       5: [MT(9880, 10770, "What users said during testing")],
       6: [MT(11030, 12920, "Quantitative and secondary data")],
     },
     figures2: {
-      0: [MT(13440, 15440, "Splash animation and new-series pop-up")],
-      1: [MT(15490, 17430, "Add to watchlist: tick, colour change and fly to the nav")],
+      0: [MT(13440, 15490, "Splash animation and new-series pop-up")],
+      1: [MT(15500, 17450, "Add to watchlist: tick, colour change and fly to the nav")],
       2: [MT(17520, 19550, "Video page: swipe down, timeline feedback, top messages")],
       3: [MT(19690, 21772, "Category menu and watchlist")],
     },
