@@ -10,11 +10,11 @@ export const QUALITIES = [
     "COLLABORATIVE", "VISIONARY", "ADAPTABLE", "CURIOUS", "THOUGHTFUL", "INDEFATIGABLE",
 ]
 
-type Drop = { x: number; y: number; speed: number; word: string; len: number }
+type Drop = { x: number; y: number; speed: number; word: string }
 
-const COL = 26 // column spacing in CSS px
-const SIZE = 12 // font size in CSS px
-const TRACK = 3 // extra letter spacing in CSS px
+const COL = 22 // column spacing in CSS px
+const SIZE = 18 // VT323 pixel font size in CSS px
+const STEP = 15 // vertical distance between stacked letters
 
 export default function WordRain({
     words = QUALITIES,
@@ -38,27 +38,15 @@ export default function WordRain({
         let H = 0
         let dpr = 1
         let drops: Drop[] = []
-        const font = `300 ${SIZE}px "Inter Variable", "Inter", system-ui, sans-serif`
-        const widths = new Map<string, number[]>()
-        const charWidths = (w: string) => {
-            let cw = widths.get(w)
-            if (!cw) {
-                ctx.font = font
-                cw = [...w].map((ch) => ctx.measureText(ch).width + TRACK)
-                widths.set(w, cw)
-            }
-            return cw
-        }
+        const font = `${SIZE}px "VT323", ui-monospace, monospace`
         const pick = () => words[Math.floor(Math.random() * words.length)]
         const newDrop = (x: number, fresh: boolean): Drop => {
             const word = pick()
-            const len = charWidths(word).reduce((a, b) => a + b, 0)
             return {
                 x,
-                y: fresh ? Math.random() * (H + len) : -Math.random() * H * 0.3,
-                speed: 0.6 + Math.random() * 1.1, // CSS px per frame (~30fps)
+                y: fresh ? Math.random() * (H + word.length * STEP) : -Math.random() * H * 0.5,
+                speed: 3.5 + Math.random() * 5, // CSS px per frame at ~30fps → fast rain
                 word,
-                len,
             }
         }
 
@@ -69,11 +57,10 @@ export default function WordRain({
             H = Math.max(1, r.height)
             canvas.width = Math.round(W * dpr)
             canvas.height = Math.round(H * dpr)
-            widths.clear()
             const cols = Math.floor(W / COL)
             drops = []
             for (let c = 0; c < cols; c++) {
-                if (Math.random() < 0.7) drops.push(newDrop(c * COL + COL / 2, true))
+                if (Math.random() < 0.9) drops.push(newDrop(c * COL + COL / 2, true))
             }
         }
 
@@ -81,23 +68,20 @@ export default function WordRain({
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
             ctx.clearRect(0, 0, W, H)
             ctx.font = font
-            ctx.textBaseline = "middle"
+            ctx.textAlign = "center"
+            ctx.textBaseline = "bottom"
             for (const d of drops) {
-                // the word runs top-to-bottom like a book spine; its bottom end (the head) is brightest
-                const cw = charWidths(d.word)
-                ctx.save()
-                ctx.translate(d.x, d.y - d.len)
-                ctx.rotate(Math.PI / 2)
-                let off = 0
-                for (let i = 0; i < d.word.length; i++) {
-                    const t = (i + 1) / d.word.length
-                    const head = i === d.word.length - 1
-                    ctx.fillStyle = head ? "rgba(255,255,255,0.95)" : `rgba(170,200,235,${(0.2 + t * 0.7).toFixed(3)})`
-                    const ch = !head && Math.random() < 0.006 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
-                    ctx.fillText(ch, off, 0)
-                    off += cw[i]
+                // letters stack top-to-bottom so the word reads downwards; the falling head (last letter) glows
+                const n = d.word.length
+                for (let i = 0; i < n; i++) {
+                    const yy = d.y - (n - 1 - i) * STEP
+                    if (yy < 0 || yy > H + STEP) continue
+                    const t = (i + 1) / n
+                    const head = i === n - 1
+                    ctx.fillStyle = head ? "rgba(255,255,255,1)" : `rgba(150,190,240,${(0.18 + t * 0.72).toFixed(3)})`
+                    const ch = !head && Math.random() < 0.01 ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : d.word[i]
+                    ctx.fillText(ch, d.x, yy)
                 }
-                ctx.restore()
             }
         }
 
@@ -105,7 +89,7 @@ export default function WordRain({
             for (let k = 0; k < drops.length; k++) {
                 const d = drops[k]
                 d.y += d.speed
-                if (d.y - d.len > H) drops[k] = newDrop(d.x, false)
+                if (d.y - d.word.length * STEP > H) drops[k] = newDrop(d.x, false)
             }
             draw()
         }
@@ -126,8 +110,7 @@ export default function WordRain({
             step()
         }
         if (!reduce) raf = requestAnimationFrame(loop)
-        // re-measure once the web font has loaded
-        document.fonts?.ready.then(start)
+        document.fonts?.load(font).then(() => reduce && draw())
 
         const ro = new ResizeObserver(start)
         ro.observe(canvas)

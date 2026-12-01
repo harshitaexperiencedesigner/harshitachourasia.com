@@ -4,7 +4,6 @@ import Nav from "@/components/Nav"
 import WordRain from "@/components/WordRain"
 import Reveal from "@/components/Reveal"
 import WorkCard from "@/components/WorkCard"
-import HeroImage from "@/components/HeroImage"
 import { projects } from "@/content/projects"
 
 export const metadata: Metadata = {
@@ -16,7 +15,6 @@ export default function ProjectsPage() {
     return (
         <>
             <section className="hero-sticky page-hero projects-hero">
-                <HeroImage src="/images/editorial-hero.jpg" opacity={0.7} />
                 <WordRain />
                 <Nav />
                 <div className="spacer" />

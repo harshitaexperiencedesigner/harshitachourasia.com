@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Accent from "@/components/Accent"
 import ContactForm from "@/components/ContactForm"
 import Nav from "@/components/Nav"
-import Parallax from "@/components/Parallax"
+import WordRain from "@/components/WordRain"
 import Reveal from "@/components/Reveal"
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function ContactPage() {
             <div className="spacer" />
             <div className="container">
                 <Reveal className="image">
-                    <Parallax src="/images/editorial-hero.jpg" alt="Stone sculpture and glass panel linked by a blue thread" distance={8} />
+                    <WordRain />
                     <svg className="mark" viewBox="0 0 208 147" aria-hidden="true">
                         <rect x="0" y="40" width="62" height="62" rx="10" fill="#fff" />
                         <rect x="106" y="0" width="102" height="102" rx="10" fill="#fff" />

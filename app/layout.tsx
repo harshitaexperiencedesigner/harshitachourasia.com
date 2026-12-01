@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import "@fontsource/betania-patmos-gdl/400.css"
 import "@fontsource-variable/inter/index.css"
+import "@fontsource/vt323/latin-400.css"
 import "./globals.css"
 import Footer from "@/components/Footer"
 import SmoothScroll from "@/components/SmoothScroll"

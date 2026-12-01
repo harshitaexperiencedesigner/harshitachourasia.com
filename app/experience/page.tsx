@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Accent from "@/components/Accent"
 import HeaderBar from "@/components/HeaderBar"
-import HeroImage from "@/components/HeroImage"
 import Nav from "@/components/Nav"
 import WordRain from "@/components/WordRain"
 import Parallax from "@/components/Parallax"
@@ -22,13 +21,11 @@ export default function ExperiencePage() {
     return (
         <>
             <section className="hero-sticky page-hero card-hero">
-                <HeroImage src="/images/editorial-hero.jpg" />
                 <WordRain />
                 <Nav />
                 <div className="spacer" />
                 <Reveal className="container">
                     <div className="card">
-                        <img src="/images/about-hero.jpg" alt="Sculptural paper, stone and glass objects linked by a blue thread" />
                         <div className="plus-title">
                             <PlusColumn />
                             <h1 className="h2">

@@ -1746,6 +1746,8 @@ textarea {
   height: 720px;
   border-radius: 5px;
   overflow: hidden;
+  background: var(--black);
+  border: 1px solid rgba(232, 240, 247, 0.08);
 }
 .contact .image .mark {
   position: absolute;
@@ -2594,7 +2596,7 @@ textarea {
   --hole: radial-gradient(ellipse 34% 26% at 22% 90%, transparent 50%, #000 100%);
 }
 .card-hero .word-rain {
-  --hole: radial-gradient(ellipse 34% 22% at 50% 45%, transparent 50%, #000 100%);
+  --hole: radial-gradient(ellipse 42% 48% at 50% 55%, transparent 62%, #000 100%);
 }
 @media (max-width: 809px) {
   .home-hero .word-rain,
@@ -2602,4 +2604,17 @@ textarea {
   .card-hero .word-rain {
     --hole: radial-gradient(ellipse 70% 30% at 50% 42%, transparent 50%, #000 100%);
   }
+}
+/* plain heroes: same black as the home hero, word rain only */
+.projects-hero,
+.card-hero {
+  background: var(--black);
+}
+.contact .image .word-rain {
+  --hole: radial-gradient(ellipse 18% 14% at 50% 52%, transparent 40%, #000 100%);
+}
+.card-hero .card {
+  border: 1px solid rgba(232, 240, 247, 0.12);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
 }
