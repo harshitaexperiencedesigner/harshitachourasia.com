@@ -1,5 +1,6 @@
 import type { Img } from "@/content/projects"
 import Reveal from "./Reveal"
+import MacbookScroll from "./MacbookScroll"
 
 const cropStyle = (c: NonNullable<Img["crop"]>, src: string) => {
     const x0 = c.x0 ?? 0
@@ -26,7 +27,9 @@ export default function RichWithFigures({ html, figures = {}, layout = "below" }
                     <div className="cs-figs">
                     {(figures[i] || []).map((f) => (
                         <Reveal as="span" className={"cs-figure" + (f.half ? " half" : "")} key={f.src + (f.crop ? f.crop.y0 : "")}>
-                            {f.html ? (
+                            {f.device === "macbook" ? (
+                                <MacbookScroll src={f.src} alt={f.alt} />
+                            ) : f.html ? (
                                 <div className="cs-graphic" dangerouslySetInnerHTML={{ __html: f.html }} />
                             ) : (
                             <a href={f.src} target="_blank" rel="noopener" aria-label={`Open full size: ${f.alt}`}>

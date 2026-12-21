@@ -15,6 +15,8 @@ export type Img = {
   html?: string
   // half width: two sit side by side on desktop
   half?: boolean
+  // show inside an animated device mockup
+  device?: "macbook"
 }
 
 export type ProtoLink = { href: string; label: string; kind: "figma" | "web" }
@@ -160,7 +162,7 @@ export const projects: Project[] = [
         ["Artist waveform", "After delay, loop", "Ease in-out", "450 ms"],
       ]))],
       4: [c("saavn-mobile", "The mobile homepage, one continuous scroll")],
-      5: [c("saavn-desktop", "Desktop adaptation"), g("js-desktop", "Desktop layout calls", tiles([
+      5: [{ src: "/images/cases/saavn-desktop-full.jpg", alt: "Desktop adaptation: the full homepage", device: "macbook" }, g("js-desktop", "Desktop layout calls", tiles([
         { k: "01", t: "Bottom nav → sidebar", d: "Room for your playlists; Home keeps the teal fill, like the mobile bubble." },
         { k: "02", t: "Mini player → right rail", d: "Now Playing, Up next and Sound Circle stay visible while you browse." },
         { k: "03", t: "Swipes → grids", d: "Top picks become a two-up, Trending a ranked five-across row." },
