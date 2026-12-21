@@ -132,7 +132,7 @@ export const projects: Project[] = [
         { t: "Desktop", d: "Sidebar, grid, right rail" },
       ]))],
       2: [g("js-moodboard", "What the moodboard told me", join(statement("The moodboard wasn’t asking for more colour. It was asking for colour that means something."), chips(["Dark stage", "Colour as light", "Glass only where things float", "India without ornament", "Teal has one job"])))],
-      3: [c("saavn-wire", "Client wireframe to final visual")],
+      3: [c("saavn-wire2", "Wireframe to curated final UI: the client’s full homepage wireframe (left) rebuilt as the V2 interface (right), every section in the same order")],
     },
     figures2: {
       0: [c("saavn-iter", "V1 (vibrant soul) and V2 (curated direction)"), g("js-v2", "What changed from V1 to V2", tiles([
