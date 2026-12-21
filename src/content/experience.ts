@@ -10,7 +10,7 @@ export const internships = [
         date: "May 2026 to Nov 2026",
         title: "UX Design Intern",
         company: "Creat Initia Designs, Uno Minda  ·  Automotive",
-        desc: "Low-distraction HMI, infotainment and instrument cluster interfaces, Future Cabin 2030 concepts, and the VIDA wireless EV charging kiosk flows.",
+        desc: "Low-distraction HMI, infotainment and instrument cluster interfaces, plus future in-cabin and EV charging concepts (work under NDA).",
     },
     {
         date: "Jan 2025 to Apr 2025",

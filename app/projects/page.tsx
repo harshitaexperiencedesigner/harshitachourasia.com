@@ -28,7 +28,7 @@ export default function ProjectsPage() {
                             <span className="work-word accent">Work</span>
                         </Reveal>
                         <Reveal as="p" className="desc">
-                            Eight projects across UX/UI, physical products, responsible AI, spatial interaction, and visual storytelling.
+                            Six projects across UX/UI, physical products, responsible AI, spatial interaction, and visual storytelling.
                         </Reveal>
                     </div>
                     <Reveal as="p" className="desc">
