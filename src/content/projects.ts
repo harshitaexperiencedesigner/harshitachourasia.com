@@ -154,7 +154,7 @@ export const projects: Project[] = [
         { name: "Night", hex: "#121212", role: "Stage" },
       ]), table(["Type · Urbanist", "Layout & access"], [["Large Title 36 · Title 30 · Title 2 22", "8pt grid · 16pt margins"], ["Headline 17 · Body 15–17 · Caption 11–12", "44pt touch targets · contrast ≥ 4.5:1"]])))],
       2: [c("saavn-comp", "Component library")],
-      3: [c("saavn-micro", "Tab bubble states and the breathing artist card"), g("js-motion", "Motion specs", table(["Interaction", "Transition", "Easing", "Time"], [
+      3: [c("saavn-micro", "All four tab bubble states (Home, Discover, Library, Profile) and the breathing artist card"), g("js-motion", "Motion specs", table(["Interaction", "Transition", "Easing", "Time"], [
         ["Tab switch", "Smart animate", "Gentle spring", "350 ms"],
         ["Play / pause", "Smart animate + glow", "Gentle spring", "300 ms"],
         ["Like on / off", "Smart animate", "Bouncy / ease-out", "450 / 200 ms"],
