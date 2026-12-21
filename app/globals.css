@@ -2686,3 +2686,25 @@ textarea {
     height: 380px;
   }
 }
+
+.viz-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+.viz-swatches .sw {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 240, 247, 0.12);
+  margin-bottom: 10px;
+}
+.viz-swatches .l {
+  margin-top: 2px;
+  font-size: 12px;
+}
+@media (max-width: 809px) {
+  .viz-swatches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

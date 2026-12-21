@@ -1,4 +1,4 @@
-import { stats, chain, chips, steps, tiles, columns, table, quotes, statement, tree, timeline, senses, join } from "./graphics"
+import { swatches, stats, chain, chips, steps, tiles, columns, table, quotes, statement, tree, timeline, senses, join } from "./graphics"
 
 // Case studies. Copied from the Framer CMS ("Work" collection).
 // Gallery GIFs are still served from Framer's CDN until the originals are added to /public/images.
@@ -141,9 +141,24 @@ export const projects: Project[] = [
         { k: "03", t: "The client wireframe", d: "Rebuilt as one continuous scroll: all 9 sections, in order." },
         { k: "04", t: "Calmer depth", d: "Glass only where things float; soft blurred glows instead of aurora washes." },
       ]))],
-      1: [c("saavn-found", "Foundations: palette, type and texture")],
+      1: [g("js-found", "Foundations: one action colour, a whole country of content colours", join(swatches([
+        { name: "Saavn Teal", hex: "#2BC5B4", role: "Action only" },
+        { name: "Rani", hex: "#E8358A", role: "Romance" },
+        { name: "Genda", hex: "#FF8A3D", role: "Warmth" },
+        { name: "Peacock", hex: "#1B8FC9", role: "Calm" },
+        { name: "Jamun", hex: "#7B3FE4", role: "Depth" },
+        { name: "Sindoor", hex: "#F0532D", role: "Energy" },
+        { name: "Haldi", hex: "#FFC14D", role: "Festive" },
+        { name: "Night", hex: "#121212", role: "Stage" },
+      ]), table(["Type · Urbanist", "Layout & access"], [["Large Title 36 · Title 30 · Title 2 22", "8pt grid · 16pt margins"], ["Headline 17 · Body 15–17 · Caption 11–12", "44pt touch targets · contrast ≥ 4.5:1"]])))],
       2: [c("saavn-comp", "Component library")],
-      3: [c("saavn-micro", "Micro-interaction specs")],
+      3: [c("saavn-micro", "Tab bubble states and the breathing artist card"), g("js-motion", "Motion specs", table(["Interaction", "Transition", "Easing", "Time"], [
+        ["Tab switch", "Smart animate", "Gentle spring", "350 ms"],
+        ["Play / pause", "Smart animate + glow", "Gentle spring", "300 ms"],
+        ["Like on / off", "Smart animate", "Bouncy / ease-out", "450 / 200 ms"],
+        ["Chip select", "Dissolve", "Ease-out", "200 ms"],
+        ["Artist waveform", "After delay, loop", "Ease in-out", "450 ms"],
+      ]))],
       4: [c("saavn-mobile", "The mobile homepage, one continuous scroll")],
       5: [c("saavn-desktop", "Desktop adaptation"), g("js-desktop", "Desktop layout calls", tiles([
         { k: "01", t: "Bottom nav → sidebar", d: "Room for your playlists; Home keeps the teal fill, like the mobile bubble." },

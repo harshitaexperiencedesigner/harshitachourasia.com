@@ -37,4 +37,7 @@ export const timeline = (items: string[], note?: string) =>
 export const senses = (on: string[], all = ["Sight", "Hearing", "Touch", "Taste", "Smell"]) =>
   `<div class="viz-senses">${all.map((s) => `<span class="${on.includes(s) ? "on" : ""}">${esc(s)}</span>`).join("")}</div>`
 
+export const swatches = (items: { name: string; hex: string; role: string }[]) =>
+  `<div class="viz-swatches">${items.map((i) => `<div><span class="sw" style="background:${i.hex}"></span><span class="t">${esc(i.name)}</span><span class="l">${esc(i.hex)} · ${esc(i.role)}</span></div>`).join("")}</div>`
+
 export const join = (...parts: string[]) => parts.join('<div class="viz-gap"></div>')
