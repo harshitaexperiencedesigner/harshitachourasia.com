@@ -45,6 +45,8 @@ export type Project = {
   figures2?: Record<number, Img[]>
   // "side" puts each paragraph and its images next to each other on desktop
   figureLayout?: "below" | "side"
+  // The case study as its original visual deck: shown full width, in place of the text sections
+  slides?: { dir: string; count: number; alt: string; seamless?: boolean; ratio?: string }
   // Prototype buttons shown under the "Design response" heading
   prototypes?: ProtoLink[]
   // Embedded walkthrough videos (iframe URLs) shown after "Design response"
@@ -100,6 +102,7 @@ const PROTO = {
 export const projects: Project[] = [
   {
     slug: "jiosaavn-refresh",
+    slides: { dir: "js", count: 12, alt: "JioSaavn homepage refresh case study" },
     rollNo: "(01)",
     title: "JioSaavn, Re-tuned",
     category: "Visual Design · Art Direction",
@@ -172,6 +175,7 @@ export const projects: Project[] = [
   },
   {
     slug: "trip-flow",
+    slides: { dir: "tf", count: 20, alt: "Trip Flow case study" },
     rollNo: "(02)",
     title: "Trip Flow",
     category: "AI Product · UX Design",
@@ -267,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ocean-flip-flap-book",
+    slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true },
     rollNo: "(04)",
     title: "Ocean Flip Flap Book",
     category: "Book Illustration · Illustrator",

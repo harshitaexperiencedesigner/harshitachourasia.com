@@ -13,6 +13,7 @@ import ExternalArrowLink from "@/components/ExternalArrowLink"
 import ReadingProgress from "@/components/ReadingProgress"
 import SectionLabel from "@/components/SectionLabel"
 import WorkCard from "@/components/WorkCard"
+import SlideDeck from "@/components/SlideDeck"
 import { getProject, projects } from "@/content/projects"
 
 export function generateStaticParams() {
@@ -68,6 +69,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </Reveal>
             </section>
 
+            {p.slides ? (
+            <section className="section bg-grey cs-deck">
+                <div className="inner top">
+                    <HeaderBar num="(01)" title="(Case Study)" />
+                </div>
+                <div className="inner deck">
+                    {p.prototypes && p.prototypes.length > 0 && (
+                        <div className="deck-links">
+                            {p.prototypes.map((l) => (
+                                <ExternalArrowLink key={l.href} href={l.href} label={l.label} kind={l.kind} />
+                            ))}
+                        </div>
+                    )}
+                    <SlideDeck dir={p.slides.dir} count={p.slides.count} alt={p.slides.alt} seamless={p.slides.seamless} />
+                    <ArrowLink href="/projects" label="Back to portfolio" dark />
+                </div>
+            </section>
+            ) : (
             <section className="section bg-grey cs-content">
                 <div className="inner top">
                     <HeaderBar num="(01)" title="(Case Study)" />
@@ -139,6 +158,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     </Reveal>}
                 </div>
             </section>
+            )}
 
             <section className="section bg-grey more-work">
                 <div className="inner">
