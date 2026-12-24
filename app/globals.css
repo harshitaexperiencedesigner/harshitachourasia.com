@@ -15,26 +15,26 @@
   --near-black: #0a0a0a;
   --black: #000000;
 
-  --font-sans: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Urbanist Variable", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --font-script: "Betania Patmos GDL", cursive;
 
-  --pad: 192px;
+  --pad: 120px;
   --max: 1440px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --h2-size: 48px;
   --h2-lh: 52px;
-  --statement-size: 48px;
-  --statement-lh: 52px;
+  --statement-size: 42px;
+  --statement-lh: 50px;
   --statement-ls: -1.4px;
 }
 
 @media (max-width: 1199px) {
   :root {
-    --pad: 72px;
+    --pad: 56px;
     --h2-size: 40px;
     --h2-lh: 43px;
-    --statement-size: 40px;
+    --statement-size: 36px;
     --statement-lh: 44px;
     --statement-ls: -1.2px;
   }
@@ -45,7 +45,7 @@
     --pad: 24px;
     --h2-size: 30px;
     --h2-lh: 32px;
-    --statement-size: 30px;
+    --statement-size: 27px;
     --statement-lh: 34px;
     --statement-ls: -1.1px;
   }
@@ -380,7 +380,7 @@ textarea {
 }
 .nav .logo {
   justify-self: start;
-  font-size: 28px;
+  font-size: 25px;
   line-height: 1;
   letter-spacing: -1px;
   font-weight: 400;
@@ -488,10 +488,10 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px;
+  padding: 24px var(--pad);
 }
 .nav-mobile .logo {
-  font-size: 28px;
+  font-size: 25px;
   line-height: 1;
   letter-spacing: -1px;
 }
@@ -641,7 +641,7 @@ textarea {
   gap: 0;
 }
 .home-hero .headline {
-  font-size: 52px;
+  font-size: 47px;
   line-height: 1.16;
   letter-spacing: -1.2px;
   margin-bottom: 28px;
@@ -702,7 +702,7 @@ textarea {
 }
 @media (max-width: 809px) {
   .home-hero .headline {
-    font-size: 40px;
+    font-size: 36px;
     margin-bottom: 20px;
   }
   .home-hero .supporting {
@@ -942,14 +942,14 @@ textarea {
   gap: 6px;
 }
 .exp-row .title {
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2em;
   letter-spacing: -0.5px;
   font-weight: 400;
   color: var(--ice);
 }
 .exp-row.featured .title {
-  font-size: 32px;
+  font-size: 29px;
 }
 .exp-row .company,
 .exp-row .desc {
@@ -993,7 +993,7 @@ textarea {
     width: auto;
   }
   .exp-row.featured .title {
-    font-size: 28px;
+    font-size: 25px;
   }
   .exp-row .desc {
     font-size: 15px;
@@ -1020,7 +1020,7 @@ textarea {
     font-size: 22px;
   }
   .exp-row.featured .title {
-    font-size: 24px;
+    font-size: 22px;
   }
 }
 
@@ -1042,14 +1042,14 @@ textarea {
 }
 .principle .quote {
   max-width: 760px;
-  font-size: 48px;
+  font-size: 43px;
   line-height: 1.08em;
   letter-spacing: -0.03em;
   font-weight: 600;
   color: var(--ice);
 }
 .principle .by {
-  font-family: "Inter Variable", var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.4em;
   font-weight: 600;
@@ -1063,7 +1063,7 @@ textarea {
     padding: 72px 48px;
   }
   .principle .quote {
-    font-size: 44px;
+    font-size: 40px;
     line-height: 1.05em;
   }
 }
@@ -1076,7 +1076,7 @@ textarea {
     padding: 64px 24px;
   }
   .principle .quote {
-    font-size: 35px;
+    font-size: 32px;
   }
   .principle .by {
     font-size: 14px;
@@ -1141,7 +1141,7 @@ textarea {
   gap: 24px;
 }
 .footer .heading {
-  font-size: 48px;
+  font-size: 43px;
   line-height: 1.08em;
   font-weight: 300;
   letter-spacing: -0.03em;
@@ -1187,7 +1187,7 @@ textarea {
     gap: 28px;
   }
   .footer .heading {
-    font-size: 40px;
+    font-size: 36px;
   }
   .footer .hands {
     height: 200px;
@@ -1241,7 +1241,7 @@ textarea {
   align-items: flex-start;
 }
 .projects-hero .selected .big {
-  font-size: 48px;
+  font-size: 43px;
   line-height: 52px;
   letter-spacing: -0.03em;
   font-weight: 600;
@@ -1253,7 +1253,7 @@ textarea {
   font-weight: 600;
 }
 .projects-hero .work-word {
-  font-size: 48px;
+  font-size: 43px;
   line-height: 52px;
 }
 .projects-hero .left-group {
@@ -1580,7 +1580,7 @@ textarea {
   gap: 80px;
 }
 .cs-content .large-title {
-  font-size: 48px;
+  font-size: 43px;
   line-height: 52px;
   letter-spacing: -0.03em;
   font-weight: 600;
@@ -1694,7 +1694,7 @@ textarea {
 }
 @media (max-width: 809px) {
   .cs-content .large-title {
-    font-size: 30px;
+    font-size: 27px;
     line-height: 34px;
   }
   .cs-block {
@@ -1769,7 +1769,7 @@ textarea {
   gap: 18px;
 }
 .contact .title {
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1.12;
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -1870,7 +1870,7 @@ textarea {
     height: 420px;
   }
   .contact .title {
-    font-size: 32px;
+    font-size: 29px;
   }
   .contact .pair {
     flex-direction: column;
@@ -2085,7 +2085,7 @@ textarea {
   letter-spacing: 0.12em;
 }
 .section-label .sl-title {
-  font-size: 28px;
+  font-size: 25px;
   line-height: 1.12;
   font-weight: 300;
   letter-spacing: -0.03em;
@@ -2097,7 +2097,7 @@ textarea {
 }
 @media (max-width: 809px) {
   .section-label .sl-title {
-    font-size: 26px;
+    font-size: 23px;
   }
 }
 
@@ -2227,7 +2227,7 @@ textarea {
 }
 .cs-graphic .n {
   display: block;
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1;
   font-weight: 300;
   letter-spacing: -0.03em;
@@ -2509,7 +2509,7 @@ textarea {
     padding: 22px;
   }
   .cs-graphic .n {
-    font-size: 30px;
+    font-size: 27px;
   }
   .viz-stats,
   .viz-tiles,
@@ -2676,7 +2676,7 @@ textarea {
 }
 @media (max-width: 809px) {
   .contact .title {
-    font-size: 32px;
+    font-size: 29px;
   }
   .contact .pair {
     flex-direction: column;
@@ -2797,18 +2797,18 @@ textarea {
 
 /* ---------- centred frame on wide screens ---------- */
 :root {
-  --edge: max(24px, calc((100vw - var(--max)) / 2));
+  --edge: max(var(--pad), calc((100vw - var(--max)) / 2));
 }
 .nav {
   left: var(--edge);
   right: var(--edge);
 }
 .home-hero .video {
-  right: max(0px, calc((100vw - var(--max)) / 2));
+  right: var(--edge);
   width: min(50%, calc(var(--max) / 2));
 }
 @media (min-width: 1200px) {
   .home-hero .intro {
-    left: max(var(--pad), var(--edge));
+    left: var(--edge);
   }
 }
