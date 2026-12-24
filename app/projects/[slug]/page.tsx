@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             ))}
                         </div>
                     )}
-                    <SlideDeck dir={p.slides.dir} count={p.slides.count} alt={p.slides.alt} seamless={p.slides.seamless} />
+                    <SlideDeck dir={p.slides.dir} count={p.slides.count} alt={p.slides.alt} seamless={p.slides.seamless} prefix={p.slides.prefix} />
                     <ArrowLink href="/projects" label="Back to portfolio" dark />
                 </div>
             </section>

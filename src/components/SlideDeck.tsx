@@ -2,14 +2,14 @@
 import { motion } from "framer-motion"
 
 /** The case study as its original visual deck: each page full width, fading up as it scrolls in. */
-export default function SlideDeck({ dir, count, alt, seamless = false }: { dir: string; count: number; alt: string; seamless?: boolean }) {
+export default function SlideDeck({ dir, count, alt, seamless = false, prefix = "" }: { dir: string; count: number; alt: string; seamless?: boolean; prefix?: string }) {
     const pages = Array.from({ length: count }, (_, i) => String(i + 1).padStart(2, "0"))
     return (
         <div className={"slide-deck" + (seamless ? " seamless" : "")}>
             {pages.map((n, i) => (
                 <motion.img
                     key={n}
-                    src={`/images/cs/${dir}/${n}.jpg`}
+                    src={`/images/cs/${dir}/${prefix}${n}.jpg`}
                     alt={`${alt}, page ${i + 1} of ${count}`}
                     loading={i < 2 ? "eager" : "lazy"}
                     decoding="async"

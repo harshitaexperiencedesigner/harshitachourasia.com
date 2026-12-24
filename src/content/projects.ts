@@ -46,7 +46,7 @@ export type Project = {
   // "side" puts each paragraph and its images next to each other on desktop
   figureLayout?: "below" | "side"
   // The case study as its original visual deck: shown full width, in place of the text sections
-  slides?: { dir: string; count: number; alt: string; seamless?: boolean; ratio?: string }
+  slides?: { dir: string; count: number; alt: string; seamless?: boolean; ratio?: string; prefix?: string }
   // Prototype buttons shown under the "Design response" heading
   prototypes?: ProtoLink[]
   // Embedded walkthrough videos (iframe URLs) shown after "Design response"
@@ -271,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ocean-flip-flap-book",
-    slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true },
+    slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true, prefix: "d" },
     rollNo: "(04)",
     title: "Ocean Flip Flap Book",
     category: "Book Illustration · Illustrator",
