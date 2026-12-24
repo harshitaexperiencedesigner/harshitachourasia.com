@@ -6,7 +6,7 @@ export default function Principle() {
     return (
         <section className="section bg-space principle">
             <div className="inner">
-                <HeaderBar num="(04)" title="(Design principle)" />
+                <HeaderBar num="(05)" title="(Design principle)" />
             </div>
             <div className="inner box">
                 <Reveal as="p" className="quote">

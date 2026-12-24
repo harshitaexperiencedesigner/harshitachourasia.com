@@ -35,6 +35,7 @@ export const internships = [
 // Achievement showreel. Add images to /public/images/achievements and list them here,
 // e.g. { src: "/images/achievements/appnova.jpg", caption: "Appnova 2026, 2nd place" }
 export const achievements: { src: string; caption: string }[] = [
+    { src: "/images/achievements/hwwe-2026.jpg", caption: "Paper presented at HWWE 2026, UPES" },
     { src: "/images/achievements/markers-cup.jpg", caption: "Won JLU's Markers Cup 2025" },
     { src: "/images/achievements/graduation.jpg", caption: "Graduated B.Des as Topper" },
     { src: "/images/achievements/cognizance.jpg", caption: "Appnova Runner-up, Cognizance 2026" },

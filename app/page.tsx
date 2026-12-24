@@ -10,10 +10,10 @@ export default function Home() {
         <>
             <HomeHero />
             <HomeAbout />
+            <Achievements num="(02)" />
             <SelectedWork />
-            <ExperienceSection />
+            <ExperienceSection num="(04)" />
             <Principle />
-            <Achievements />
         </>
     )
 }

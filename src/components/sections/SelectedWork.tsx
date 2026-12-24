@@ -9,7 +9,7 @@ export default function SelectedWork() {
     return (
         <section className="section bg-near-black selected-work" id="work">
             <div className="inner">
-                <HeaderBar num="(02)" title="(Selected work)" />
+                <HeaderBar num="(03)" title="(Selected work)" />
             </div>
             <Reveal className="inner bottom">
                 <div className="left">

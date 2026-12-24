@@ -2781,3 +2781,16 @@ textarea {
   border-radius: 0 0 10px 10px;
   background: linear-gradient(180deg, #8d9097, #b3b6bc);
 }
+
+/* achievements: centred, contained reel on desktop */
+.achievements .ach-reel {
+  width: calc(100% - 2 * var(--pad));
+  max-width: 1240px;
+  margin: 0 auto;
+}
+@media (max-width: 1199px) {
+  .achievements .ach-reel {
+    width: 100%;
+    max-width: none;
+  }
+}

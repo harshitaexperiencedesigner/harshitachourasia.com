@@ -8,6 +8,7 @@ export default function Achievements({ num = "(05)" }: { num?: string }) {
             <div className="inner">
                 <HeaderBar num={num} title="(Achievements)" />
             </div>
+            <div className="ach-reel">
             <AchievementReel
                 images={achievements.map((a) => a.src)}
                 captions={achievements.map((a) => a.caption)}
@@ -20,6 +21,7 @@ export default function Achievements({ num = "(05)" }: { num?: string }) {
                 fadeEdges
                 mono={false}
             />
+            </div>
         </section>
     )
 }
