@@ -271,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ocean-flip-flap-book",
-    slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true, prefix: "e" },
+    slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true, prefix: "f" },
     rollNo: "(04)",
     title: "Ocean Flip Flap Book",
     category: "Book Illustration · Illustrator",
