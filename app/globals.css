@@ -2794,3 +2794,21 @@ textarea {
     max-width: none;
   }
 }
+
+/* ---------- centred frame on wide screens ---------- */
+:root {
+  --edge: max(24px, calc((100vw - var(--max)) / 2));
+}
+.nav {
+  left: var(--edge);
+  right: var(--edge);
+}
+.home-hero .video {
+  right: max(0px, calc((100vw - var(--max)) / 2));
+  width: min(50%, calc(var(--max) / 2));
+}
+@media (min-width: 1200px) {
+  .home-hero .intro {
+    left: max(var(--pad), var(--edge));
+  }
+}
