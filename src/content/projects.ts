@@ -176,7 +176,7 @@ export const projects: Project[] = [
     title: "Trip Flow",
     category: "AI Product · UX Design",
     year: "2026",
-    cover: { src: "/images/tripflow-cover.jpg", alt: "Trip Flow: an AI travel agent that gets a group of friends to agree on one trip" },
+    cover: { src: "/images/tripflow-cover2.jpg", alt: "Trip Flow: an AI travel agent that gets a group of friends to agree on one trip" },
     description: `<p>An AI travel agent for the friend who always plans: six friends answer the same short questions, budgets stay private, and nothing is booked until everyone says yes. A concept for MakeMyTrip.</p><p><strong>Tools:</strong> Figma, Claude (working prototype).</p>`,
     largeTitle: "Booking isn’t the hard part. Agreeing is. Trip Flow designs the agreement, not another travel chatbot.",
     heading1: "(Problem & research)",
