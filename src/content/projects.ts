@@ -237,8 +237,22 @@ export const projects: Project[] = [
     prototypes: [{ href: "https://claude.ai/artifact/U4hchodR5Z3xtwpCMyr6Hk", label: "Open the working prototype", kind: "web" }],
   },
   {
-    slug: "visionaari",
+    slug: "vespera-ev-cockpit",
+    slides: { dir: "vp", count: 36, alt: "Vespera, an EV cockpit case study" },
     rollNo: "(03)",
+    title: "Vespera · EV Cockpit",
+    category: "Automotive HMI · UX & UI Design",
+    year: "2026",
+    cover: { src: "/images/vespera-cover.jpg", alt: "Vespera: cluster, infotainment and assistant screens for a premium EV cockpit" },
+    description: `<p>One wide screen for a premium EV, set over a calm horizon: an instrument cluster behind the wheel, infotainment for both front seats, and a voice assistant in the seam between them. Six months at CREAT, INITIA Designs (Uno Minda), from benchmarks to final UI.</p><p><strong>Role:</strong> UX & UI designer, research through final UI and prototype. <strong>Tools:</strong> Figma.</p>`,
+    largeTitle: "A cockpit that stays quiet until you need it: speed and warnings where the eyes already are, and the rest by voice.",
+    heading1: "", body1: "", heading2: "", body2: "", heading3: "",
+    title1: "", text1: "", title2: "", text2: "",
+    gallery: [],
+  },
+  {
+    slug: "visionaari",
+    rollNo: "(04)",
     title: "VisioNaari",
     category: "Gamified EdTech · Figma",
     year: "Appnova 2026",
@@ -272,7 +286,7 @@ export const projects: Project[] = [
   {
     slug: "ocean-flip-flap-book",
     slides: { dir: "bo", count: 8, alt: "Illustrated Learning: flip flap books for Bologna Children’s Book Fair 2024", seamless: true, prefix: "g" },
-    rollNo: "(04)",
+    rollNo: "(05)",
     title: "Ocean Flip Flap Book",
     category: "Book Illustration · Illustrator",
     year: "Bologna Fair, Italy 2024",
@@ -305,7 +319,7 @@ export const projects: Project[] = [
   },
   {
     slug: "safegather-ai",
-    rollNo: "(05)",
+    rollNo: "(06)",
     title: "SafeGather AI",
     category: "Responsible AI / Public Safety",
     year: "2025",
@@ -342,7 +356,7 @@ export const projects: Project[] = [
   },
   {
     slug: "a-nova",
-    rollNo: "(06)",
+    rollNo: "(07)",
     title: "A-NOVA",
     category: "Medical Device · Product Design (in progress)",
     year: "2026",
@@ -370,7 +384,7 @@ export const projects: Project[] = [
   },
   {
     slug: "immersicall",
-    rollNo: "(07)",
+    rollNo: "(08)",
     title: "ImmersiCall",
     category: "AR/VR · Interaction Design",
     year: "2024",
@@ -428,7 +442,7 @@ export const projects: Project[] = [
   },
   {
     slug: "amazon-minitv",
-    rollNo: "(08)",
+    rollNo: "(09)",
     title: "Amazon miniTV",
     category: "Interaction Design · Micro-interactions",
     year: "2024",
