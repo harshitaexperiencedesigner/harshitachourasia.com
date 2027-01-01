@@ -238,7 +238,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vespera-ev-cockpit",
-    slides: { dir: "vp4", count: 32, alt: "Vespera, an EV cockpit case study" },
+    slides: { dir: "vp3", count: 32, alt: "Vespera, an EV cockpit case study" },
     rollNo: "(03)",
     title: "Vespera · EV Cockpit",
     category: "Automotive HMI · UX & UI Design",
